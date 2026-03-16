@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thaki AI — Kuwait's AI Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Noto+Kufi+Arabic:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #06080f;
+  --parchment: #f0f4ff;
+  --muted: rgba(240,244,255,0.55);
+  --border: rgba(240,244,255,0.11);
+  --surface: rgba(240,244,255,0.04);
+  --blue: #3b82f6;
+  --blue-bright: #60a5fa;
+  --green: #10b981;
+  --green-bright: #34d399;
+  --purple: #a78bfa;
+  --orange: #f97316;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--parchment);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* CURSOR */
+.cur{position:fixed;width:6px;height:6px;background:var(--blue-bright);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+.cur-trail{position:fixed;width:28px;height:28px;border:1px solid rgba(96,165,250,0.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.18s ease;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,border-color 0.4s;}
+nav.sc{background:rgba(6,8,15,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;color:var(--parchment);text-decoration:none;font-style:italic;}
+.nav-logo span{font-style:normal;color:var(--blue-bright);}
+.nav-links{display:flex;gap:2px;align-items:center;}
+.nav-link{color:rgba(238,242,255,0.42);text-decoration:none;font-size:12px;font-weight:400;padding:7px 13px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
+.nav-link:hover{color:var(--parchment);background:rgba(238,242,255,0.05);}
+.nav-cta{background:var(--blue);color:white;font-size:12px;font-weight:500;padding:8px 22px;border-radius:100px;text-decoration:none;margin-left:10px;transition:all 0.2s;box-shadow:0 0 20px rgba(59,130,246,0.3);}
+.nav-cta:hover{background:var(--blue-bright);transform:translateY(-1px);}
+
+/* HERO */
+#hero{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.hero-atmo{position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 55% at 20% 100%, rgba(59,130,246,0.22) 0%, transparent 60%),
+  radial-gradient(ellipse 50% 40% at 10% 80%, rgba(30,60,160,0.15) 0%, transparent 55%),
+  radial-gradient(ellipse 55% 50% at 85% 90%, rgba(16,185,129,0.17) 0%, transparent 58%),
+  radial-gradient(ellipse 35% 35% at 95% 70%, rgba(5,150,105,0.10) 0%, transparent 50%),
+  linear-gradient(to bottom, #06080f 0%, #080c18 45%, #060b16 70%, #05080f 100%);}
+.hero-beam{position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:55%;background:linear-gradient(to bottom,rgba(96,165,250,0.5),transparent);pointer-events:none;}
+.hero-beam::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:250px;background:radial-gradient(ellipse at 50% 0%,rgba(96,165,250,0.12) 0%,transparent 70%);}
+#hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(238,242,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(238,242,255,0.022) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 0%,transparent 100%);}
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.particle{position:absolute;width:2px;height:2px;border-radius:50%;animation:floatUp linear infinite;}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(0)}10%{opacity:1}90%{opacity:0.4}100%{opacity:0;transform:translateY(-120vh) scale(1.5)}}
+.hero-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(96,165,250,0.18);border-radius:100px;padding:6px 16px 6px 10px;font-size:11px;color:rgba(238,242,255,0.6);margin-bottom:38px;backdrop-filter:blur(8px);background:rgba(59,130,246,0.06);opacity:0;animation:up 0.8s ease forwards 0.2s;}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--blue-bright);animation:pls 2s infinite;}
+@keyframes pls{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(96,165,250,0.5)}50%{opacity:0.5;box-shadow:0 0 0 8px rgba(96,165,250,0)}}
+.hero-badge em{color:var(--parchment);font-style:normal;}
+.hero-title{position:relative;z-index:2;font-family:'Playfair Display',serif;font-size:clamp(58px,9vw,134px);line-height:0.92;letter-spacing:-3px;text-align:center;max-width:960px;opacity:0;animation:up 1s ease forwards 0.4s;}
+.hero-title em{font-style:italic;color:rgba(238,242,255,0.28);}
+.hero-sub{position:relative;z-index:2;margin-top:32px;font-size:15px;line-height:1.75;color:rgba(238,242,255,0.5);text-align:center;max-width:480px;opacity:0;animation:up 0.8s ease forwards 0.7s;}
+.hero-sub strong{color:var(--parchment);font-weight:400;}
+.hero-cta{position:relative;z-index:2;margin-top:44px;display:flex;gap:14px;align-items:center;opacity:0;animation:up 0.8s ease forwards 0.95s;}
+.btn-blue{background:var(--blue);color:white;font-size:13px;font-weight:500;padding:14px 32px;border-radius:100px;text-decoration:none;transition:all 0.25s;box-shadow:0 0 30px rgba(59,130,246,0.35);}
+.btn-blue:hover{background:var(--blue-bright);transform:translateY(-2px);box-shadow:0 0 50px rgba(96,165,250,0.5);}
+.btn-ghost{border:1px solid rgba(238,242,255,0.14);color:rgba(238,242,255,0.58);font-size:13px;padding:14px 28px;border-radius:100px;text-decoration:none;transition:all 0.25s;backdrop-filter:blur(8px);}
+.btn-ghost:hover{border-color:rgba(96,165,250,0.35);color:var(--parchment);}
+.hero-logos{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:20px 48px;display:flex;align-items:center;gap:40px;justify-content:center;border-top:1px solid rgba(238,242,255,0.05);background:rgba(6,8,15,0.5);backdrop-filter:blur(12px);opacity:0;animation:up 0.8s ease forwards 1.2s;}
+.hero-logos-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(238,242,255,0.16);}
+.hero-logo-item{font-size:11px;color:rgba(238,242,255,0.16);font-weight:500;letter-spacing:1.5px;text-transform:uppercase;}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ SERVICE LIST ══ */
+#what-we-offer{padding:120px 0 100px;position:relative;border-bottom:1px solid var(--border);}
+#what-we-offer::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 35% 50% at 10% 50%,rgba(59,130,246,0.05) 0%,transparent 65%),radial-gradient(ellipse 35% 50% at 90% 50%,rgba(16,185,129,0.04) 0%,transparent 65%);pointer-events:none;}
+.offer-head{padding:0 80px;margin-bottom:56px;position:relative;z-index:1;}
+.offer-tag{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue-bright);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.offer-tag::before{content:'';display:block;width:16px;height:1px;background:var(--blue-bright);}
+.offer-headline{font-family:'Playfair Display',serif;font-size:clamp(44px,5.5vw,72px);line-height:1.0;max-width:700px;letter-spacing:-2px;}
+.offer-headline em{font-style:italic;color:rgba(240,244,255,0.25);}
+.svc-list-wrap{padding:0 80px;position:relative;z-index:1;}
+.svc-divider{width:100%;height:1px;background:rgba(240,244,255,0.1);margin-bottom:0;}
+.svc-row{display:flex;flex-direction:column;}
+.svc-item{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid rgba(240,244,255,0.07);text-decoration:none;transition:all 0.22s;cursor:pointer;}
+.svc-item:first-child{border-top:1px solid rgba(240,244,255,0.1);}
+.svc-item:hover{padding-left:12px;border-bottom-color:rgba(240,244,255,0.14);}
+.svc-item:hover .svc-name{color:var(--blue-bright);}
+.svc-item:hover .svc-arrow{opacity:1;transform:translateX(4px);}
+.svc-item:hover .svc-desc{color:rgba(240,244,255,0.65);}
+.svc-left{display:flex;align-items:center;gap:28px;}
+.svc-num{font-size:11px;color:rgba(240,244,255,0.22);letter-spacing:2px;min-width:24px;}
+.svc-info{}
+.svc-name{font-family:'Playfair Display',serif;font-size:26px;color:var(--parchment);line-height:1.1;margin-bottom:4px;transition:color 0.2s;}
+.svc-desc{font-size:13px;color:rgba(240,244,255,0.45);transition:color 0.2s;}
+.svc-right{display:flex;align-items:center;gap:16px;}
+.svc-pill{font-size:10px;padding:4px 12px;border-radius:20px;letter-spacing:0.5px;font-weight:400;white-space:nowrap;}
+.svc-pill-blue{color:var(--blue-bright);background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.2);}
+.svc-pill-green{color:var(--green-bright);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);}
+.svc-pill-purple{color:var(--purple);background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);}
+.svc-pill-orange{color:var(--orange);background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);}
+.svc-arrow{font-size:18px;color:rgba(240,244,255,0.25);opacity:0;transition:all 0.22s;}
+
+.carousel-track-outer{position:relative;overflow:hidden;padding:20px 0 36px;cursor:grab;user-select:none;}
+.carousel-track-outer:active{cursor:grabbing;}
+.carousel-track-outer::before,.carousel-track-outer::after{content:'';position:absolute;top:0;bottom:0;width:160px;z-index:2;pointer-events:none;}
+.carousel-track-outer::before{left:0;background:linear-gradient(to right,var(--ink) 0%,transparent 100%);}
+.carousel-track-outer::after{right:0;background:linear-gradient(to left,var(--ink) 0%,transparent 100%);}
+.carousel-track{display:flex;gap:20px;padding:0 calc(50vw - 260px);transition:transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94);will-change:transform;}
+
+/* Card base */
+.offer-card{flex-shrink:0;width:520px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#08101e;position:relative;transition:all 0.55s cubic-bezier(0.25,0.46,0.45,0.94);transform:scale(0.87) translateY(24px);opacity:0.4;}
+.offer-card.active{transform:scale(1) translateY(0);opacity:1;border-color:rgba(96,165,250,0.2);box-shadow:0 0 70px rgba(59,130,246,0.12),0 30px 60px rgba(0,0,0,0.4);}
+.offer-card.near{transform:scale(0.93) translateY(12px);opacity:0.65;}
+
+.card-topbar{background:rgba(238,242,255,0.03);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;gap:7px;}
+.card-dots{display:flex;gap:5px;}
+.cd{width:9px;height:9px;border-radius:50%;}
+.cd.r{background:#ff5f57;}.cd.y{background:#ffbd2e;}.cd.g{background:#28c840;}
+.card-url{flex:1;background:rgba(238,242,255,0.04);border:1px solid rgba(238,242,255,0.06);border-radius:6px;padding:4px 10px;font-size:10px;color:rgba(238,242,255,0.28);margin-left:8px;}
+.card-live{font-size:9px;padding:2px 8px;border-radius:20px;white-space:nowrap;margin-left:6px;}
+.cl-blue{color:var(--blue-bright);background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);}
+.cl-green{color:var(--green-bright);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);}
+.cl-orange{color:var(--orange);background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);}
+.cl-purple{color:var(--purple);background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);}
+
+.card-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;background:rgba(238,242,255,0.015);}
+.card-footer-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.card-footer-name{font-size:12px;color:var(--parchment);font-weight:500;}
+.card-footer-sub{font-size:10px;color:var(--muted);}
+.card-footer-cta{margin-left:auto;font-size:11px;font-weight:500;color:white;background:var(--blue);text-decoration:none;padding:5px 14px;border-radius:20px;transition:all 0.2s;white-space:nowrap;}
+.card-footer-cta:hover{background:var(--blue-bright);transform:translateY(-1px);}
+
+/* Card 1: Chat */
+.card-chat-body{padding:0;background:#080d1a;}
+.chat-plat-tabs{display:flex;border-bottom:1px solid var(--border);background:rgba(238,242,255,0.02);}
+.chat-plat-tab{padding:10px 14px;font-size:11px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px;border-bottom:2px solid transparent;transition:all 0.2s;}
+.chat-plat-tab:hover{color:var(--parchment);}
+.chat-plat-tab.act{color:var(--blue-bright);border-bottom-color:var(--blue-bright);}
+.chat-platform{display:none;}
+.chat-platform.show{display:block;}
+.chat-header-row{padding:12px 16px;border-bottom:1px solid rgba(238,242,255,0.06);display:flex;align-items:center;gap:10px;}
+.chat-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.chat-hname{font-size:12px;font-weight:500;color:var(--parchment);}
+.chat-hstatus{font-size:10px;display:flex;align-items:center;gap:4px;}
+.chat-hstatus::before{content:'';width:5px;height:5px;border-radius:50%;display:block;}
+.chat-msgs-wrap{padding:16px;display:flex;flex-direction:column;gap:8px;min-height:220px;}
+.cmsg{max-width:82%;padding:10px 13px;border-radius:11px;font-size:11px;line-height:1.6;}
+.cmsg.bot{background:rgba(59,130,246,0.09);border:1px solid rgba(59,130,246,0.15);align-self:flex-start;border-radius:4px 11px 11px 11px;color:rgba(238,242,255,0.85);}
+.cmsg.user{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.18);align-self:flex-end;border-radius:11px 4px 11px 11px;font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;text-align:right;}
+.cmsg.animated{opacity:0;transform:translateY(6px);animation:msgIn 0.35s ease forwards;}
+@keyframes msgIn{to{opacity:1;transform:translateY(0)}}
+.cmsg-time{font-size:9px;color:var(--muted);margin-top:3px;}
+.chat-input-row{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;}
+.chat-input-fake{flex:1;background:rgba(238,242,255,0.05);border:1px solid rgba(238,242,255,0.07);border-radius:8px;padding:8px 12px;font-size:11px;color:rgba(238,242,255,0.25);font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;}
+.chat-send-btn{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.tdot{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite;display:inline-block;margin:0 1px;}
+.tdot:nth-child(2){animation-delay:.2s;}.tdot:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+
+/* Card 2: Automation */
+.card-auto-body{padding:24px 22px;}
+.auto-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;}
+.as-item{text-align:center;padding:14px 8px;background:rgba(238,242,255,0.03);border:1px solid var(--border);border-radius:10px;}
+.as-val{font-family:'Playfair Display',serif;font-size:32px;line-height:1;color:var(--parchment);}
+.as-val em{font-style:normal;font-size:16px;}
+.as-label{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:0.5px;text-transform:uppercase;}
+.auto-flows{display:flex;flex-direction:column;gap:7px;}
+.flow-row{display:flex;align-items:stretch;overflow:hidden;border-radius:8px;border:1px solid var(--border);}
+.flow-trig{padding:9px 12px;font-size:10px;display:flex;align-items:center;gap:5px;white-space:nowrap;border-right:1px solid var(--border);font-weight:400;min-width:110px;}
+.flow-steps{display:flex;flex:1;}
+.flow-step{padding:9px 8px;font-size:10px;color:var(--muted);display:flex;align-items:center;gap:3px;white-space:nowrap;border-right:1px solid var(--border);flex:1;justify-content:center;}
+.flow-step:last-child{border-right:none;}
+.fa{color:rgba(238,242,255,0.15);font-size:8px;}
+
+/* Card 3: Local AI */
+.card-local-body{background:#050507;}
+.local-toprow{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(238,242,255,0.05);}
+.local-title{font-size:10px;color:rgba(238,242,255,0.35);font-family:'Courier New',monospace;letter-spacing:1px;}
+.local-badge{font-size:9px;color:var(--orange);background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.18);padding:2px 10px;border-radius:20px;}
+.term-body{padding:18px 20px;font-family:'Courier New',monospace;font-size:11px;line-height:2;min-height:280px;}
+.t-g{color:#4ade80;}.t-b{color:var(--blue-bright);}.t-y{color:#facc15;}.t-d{color:rgba(238,242,255,0.18);}.t-w{color:rgba(238,242,255,0.72);}.t-or{color:var(--orange);}
+.t-cursor{display:inline-block;width:7px;height:13px;background:var(--blue-bright);animation:blink2 1s infinite;vertical-align:middle;margin-left:2px;}
+@keyframes blink2{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+/* Card 4: Website scrolling preview */
+.card-web-body{padding:0;overflow:hidden;height:340px;position:relative;background:#0a1220;}
+.web-scroll-wrap{height:340px;overflow:hidden;}
+.web-scroll-inner{animation:webScroll 9s linear infinite;}
+.web-scroll-inner:hover{animation-play-state:paused;}
+@keyframes webScroll{0%{transform:translateY(0)}100%{transform:translateY(-52%)}}
+.wp-nav{padding:12px 18px;background:#0d1525;border-bottom:1px solid rgba(238,242,255,0.06);display:flex;align-items:center;justify-content:space-between;}
+.wp-brand{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--parchment);}
+.wp-navlinks{display:flex;gap:14px;}
+.wp-navlink{font-size:9px;color:var(--muted);}
+.wp-navcta{font-size:9px;background:var(--blue);color:white;padding:5px 12px;border-radius:20px;}
+.wp-hero{padding:32px 20px;text-align:center;background:linear-gradient(180deg,rgba(59,130,246,0.07) 0%,transparent 100%);}
+.wp-hero-h{font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;margin-bottom:8px;}
+.wp-hero-s{font-size:10px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+.wp-btns{display:flex;gap:8px;justify-content:center;}
+.wp-btn-p{font-size:9px;background:var(--blue);color:white;padding:7px 18px;border-radius:20px;}
+.wp-btn-s{font-size:9px;border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:20px;}
+.wp-section{padding:24px 18px;}
+.wp-sect-title{font-family:'Playfair Display',serif;font-size:16px;text-align:center;margin-bottom:14px;}
+.wp-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.wp-card{background:rgba(238,242,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.wp-card-icon{font-size:16px;margin-bottom:5px;}
+.wp-card-t{font-size:10px;font-weight:500;color:var(--parchment);margin-bottom:2px;}
+.wp-card-d{font-size:8px;color:var(--muted);}
+.wp-alt{padding:22px 18px;background:rgba(59,130,246,0.04);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.wp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;}
+.wp-mock-img{height:70px;border-radius:8px;background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(16,185,129,0.1));border:1px solid var(--border);}
+.wp-alt-title{font-family:'Playfair Display',serif;font-size:14px;margin-bottom:6px;}
+.wp-alt-desc{font-size:9px;color:var(--muted);line-height:1.6;}
+.wp-testimonial{background:rgba(238,242,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:10px;}
+.wp-test-txt{font-size:9px;color:var(--muted);line-height:1.6;margin-bottom:6px;font-style:italic;}
+.wp-test-author{font-size:8px;color:var(--blue-bright);}
+.wp-cta-sect{padding:22px 18px;text-align:center;background:rgba(59,130,246,0.04);border-top:1px solid var(--border);}
+.wp-footer-bar{padding:16px 18px;background:rgba(238,242,255,0.02);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.wp-footer-brand{font-family:'Playfair Display',serif;font-size:12px;font-style:italic;color:rgba(238,242,255,0.4);}
+.card-web-body::after{content:'';position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(to top,#08101e,transparent);pointer-events:none;z-index:1;}
+
+/* Card 5: Ads Dashboard — Triangl style */
+.card-ads-body{background:#07101f;}
+.ads-topbar{padding:11px 16px;border-bottom:1px solid rgba(238,242,255,0.06);display:flex;align-items:center;justify-content:space-between;}
+.ads-tb-left{display:flex;align-items:center;gap:8px;}
+.ads-logo{width:24px;height:24px;border-radius:5px;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+.ads-tb-title{font-size:11px;font-weight:500;color:var(--parchment);}
+.ads-plat-icons{display:flex;gap:3px;margin-left:4px;}
+.ads-plat-i{width:14px;height:14px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;}
+.ads-tb-right{display:flex;gap:6px;align-items:center;}
+.ads-period{font-size:9px;color:var(--muted);background:rgba(238,242,255,0.05);border:1px solid var(--border);padding:3px 8px;border-radius:5px;}
+.ads-share{font-size:9px;background:var(--blue);color:white;padding:3px 10px;border-radius:5px;}
+.ads-kpi-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:rgba(238,242,255,0.05);}
+.ads-kpi-grid2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:rgba(238,242,255,0.05);}
+.ads-kpi-cell{padding:12px 14px;background:#07101f;}
+.ads-kpi-head{display:flex;align-items:center;gap:4px;margin-bottom:8px;}
+.ads-kpi-icons{display:flex;gap:2px;}
+.ads-kpi-icon{width:11px;height:11px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:6px;}
+.ads-kpi-lbl{font-size:9px;color:rgba(238,242,255,0.4);}
+.ads-kpi-val{font-size:20px;font-weight:600;color:var(--parchment);letter-spacing:-0.5px;line-height:1;}
+.ads-kpi-val em{font-size:11px;font-weight:400;font-style:normal;color:var(--blue-bright);}
+.ads-kpi-chg{margin-top:4px;display:inline-flex;align-items:center;gap:2px;font-size:9px;padding:1px 5px;border-radius:3px;}
+.ads-kpi-chg.up{background:rgba(74,222,128,0.1);color:#4ade80;}
+.ads-kpi-chg.pos{background:rgba(59,130,246,0.1);color:var(--blue-bright);}
+.ads-charts-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(238,242,255,0.05);}
+.ads-chart-cell{padding:12px 14px;background:#07101f;}
+.ads-chart-title{font-size:9px;color:rgba(238,242,255,0.4);margin-bottom:8px;display:flex;align-items:center;gap:4px;}
+.ads-chart-title span{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.ads-line-svg{width:100%;height:55px;}
+.ads-bars-mini{display:flex;align-items:flex-end;gap:3px;height:55px;}
+.ads-bar-mi{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.ads-bar-mi-fill{width:100%;border-radius:2px 2px 0 0;}
+.ads-bar-mi-lbl{font-size:7px;color:rgba(238,242,255,0.18);}
+
+/* CAROUSEL NAV */
+.carousel-nav{display:flex;align-items:center;gap:16px;padding:20px 80px 0;position:relative;z-index:3;}
+.carousel-dots{display:flex;gap:6px;}
+.c-dot{width:6px;height:6px;border-radius:50%;background:rgba(238,242,255,0.14);transition:all 0.3s;cursor:pointer;}
+.c-dot.active{background:var(--blue-bright);width:22px;border-radius:3px;}
+.carousel-arrows{display:flex;gap:8px;margin-left:auto;}
+.carr-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:rgba(238,242,255,0.03);color:var(--muted);font-size:16px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;}
+.carr-btn:hover{border-color:rgba(96,165,250,0.3);color:var(--parchment);background:rgba(59,130,246,0.08);}
+
+/* FEATURE BLOCKS */
+.feature-block{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:120px 80px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.feature-block.flip .feat-text{order:2;}.feature-block.flip .feat-visual{order:1;}
+.feature-block.bg-blue::before{content:'';position:absolute;top:50%;left:-80px;transform:translateY(-50%);width:400px;height:400px;background:radial-gradient(ellipse,rgba(59,130,246,0.07) 0%,transparent 70%);pointer-events:none;}
+.feature-block.bg-green::before{content:'';position:absolute;top:50%;right:-80px;left:auto;transform:translateY(-50%);width:400px;height:400px;background:radial-gradient(ellipse,rgba(16,185,129,0.07) 0%,transparent 70%);pointer-events:none;}
+.feature-block.bg-purple::before{content:'';position:absolute;top:50%;left:-80px;transform:translateY(-50%);width:400px;height:400px;background:radial-gradient(ellipse,rgba(167,139,250,0.06) 0%,transparent 70%);pointer-events:none;}
+.feature-block.bg-orange::before{content:'';position:absolute;top:50%;right:-80px;left:auto;transform:translateY(-50%);width:400px;height:400px;background:radial-gradient(ellipse,rgba(249,115,22,0.06) 0%,transparent 70%);pointer-events:none;}
+
+.feat-tag-line{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.feat-tag-line::before{content:'';display:block;width:16px;height:1px;}
+.ftl-blue{color:var(--blue-bright);}.ftl-blue::before{background:var(--blue-bright);}
+.ftl-green{color:var(--green-bright);}.ftl-green::before{background:var(--green-bright);}
+.ftl-purple{color:var(--purple);}.ftl-purple::before{background:var(--purple);}
+.ftl-orange{color:var(--orange);}.ftl-orange::before{background:var(--orange);}
+
+.feat-title{font-family:'Playfair Display',serif;font-size:clamp(34px,3.8vw,56px);line-height:1.06;margin-bottom:20px;}
+.feat-title em{font-style:italic;color:rgba(238,242,255,0.28);}
+.feat-desc{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:16px;}
+.feat-bullets{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
+.feat-bullet{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px;}
+.feat-bullet::before{content:'→';font-size:10px;flex-shrink:0;}
+.fb-blue::before{color:var(--blue-bright);}
+.fb-green::before{color:var(--green-bright);}
+.fb-purple::before{color:var(--purple);}
+.fb-orange::before{color:var(--orange);}
+.feat-link{font-size:12px;color:var(--parchment);text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);padding-bottom:3px;transition:all 0.2s;}
+.feat-link:hover{gap:10px;}
+
+.glass-card{border-radius:14px;overflow:hidden;border:1px solid rgba(238,242,255,0.07);background:rgba(238,242,255,0.02);backdrop-filter:blur(20px);padding:24px;}
+.glass-topbar{display:flex;gap:6px;margin-bottom:20px;align-items:center;}
+.g-dot{width:8px;height:8px;border-radius:50%;}
+.g-dot.r{background:#ff5f57;}.g-dot.y{background:#ffbd2e;}.g-dot.g{background:#28c840;}
+.g-label{font-size:10px;color:var(--muted);margin-left:6px;letter-spacing:1px;text-transform:uppercase;}
+.g-live{margin-left:auto;font-size:9px;color:var(--green-bright);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.18);padding:2px 8px;border-radius:20px;}
+.chat-messages{display:flex;flex-direction:column;gap:10px;}
+.msg{padding:11px 14px;border-radius:10px;font-size:12px;line-height:1.5;max-width:86%;}
+.msg.ai{background:rgba(59,130,246,0.09);border:1px solid rgba(59,130,246,0.16);align-self:flex-start;}
+.msg.usr{background:rgba(16,185,129,0.11);border:1px solid rgba(16,185,129,0.2);align-self:flex-end;font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;text-align:right;}
+.msg-meta{font-size:9px;color:var(--muted);margin-bottom:4px;}
+.typing-ind{display:flex;gap:4px;align-items:center;padding:10px 14px;background:rgba(59,130,246,0.06);border-radius:4px 10px 10px 10px;width:fit-content;border:1px solid rgba(59,130,246,0.1);}
+
+/* Workflow diagram */
+.workflow-demo{display:flex;flex-direction:column;gap:8px;}
+.wf-row{display:flex;align-items:stretch;overflow:hidden;border-radius:8px;border:1px solid var(--border);}
+.wf-trig{padding:10px 13px;font-size:11px;display:flex;align-items:center;gap:6px;white-space:nowrap;border-right:1px solid var(--border);font-weight:400;min-width:120px;}
+.wf-steps{display:flex;flex:1;}
+.wf-step{padding:10px 8px;font-size:10px;color:var(--muted);display:flex;align-items:center;gap:3px;white-space:nowrap;border-right:1px solid var(--border);flex:1;justify-content:center;}
+.wf-step:last-child{border-right:none;}
+.wa{color:rgba(238,242,255,0.15);font-size:8px;}
+.wf-stat{display:flex;gap:10px;margin-top:12px;}
+.wf-stat-item{flex:1;background:rgba(238,242,255,0.03);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.wf-stat-v{font-family:'Playfair Display',serif;font-size:24px;color:var(--parchment);}
+.wf-stat-l{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px;}
+
+/* Terminal in feature */
+.terminal-box{background:#050508;border:1px solid rgba(238,242,255,0.06);border-radius:8px;padding:18px 20px;font-family:'Courier New',monospace;font-size:11px;line-height:1.9;min-height:180px;}
+
+/* NEW Website mockup — code editor style */
+.web-mockup-feat{background:#09111e;border:1px solid rgba(238,242,255,0.10);border-radius:14px;overflow:hidden;}
+.wm-chrome{padding:10px 14px;border-bottom:1px solid rgba(238,242,255,0.07);display:flex;align-items:center;gap:8px;background:rgba(238,242,255,0.03);}
+.wm-dots{display:flex;gap:5px;}
+.wm-dot{width:10px;height:10px;border-radius:50%;}
+.wm-address{flex:1;background:rgba(238,242,255,0.05);border:1px solid rgba(238,242,255,0.08);border-radius:5px;padding:3px 10px;font-size:10px;color:rgba(238,242,255,0.4);text-align:center;}
+.wm-badge{font-size:9px;color:var(--green-bright);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);padding:2px 8px;border-radius:20px;}
+.wm-split{display:grid;grid-template-columns:1fr 1fr;}
+.wm-code-side{border-right:1px solid rgba(238,242,255,0.07);background:#060a14;}
+.wm-file-tab{padding:6px 14px;font-size:10px;color:var(--blue-bright);background:rgba(59,130,246,0.08);border-bottom:1px solid rgba(59,130,246,0.15);border-right:2px solid var(--blue);}
+.wm-code{padding:14px 12px;font-family:'Courier New',monospace;font-size:10px;line-height:1.9;}
+.wm-line{display:flex;gap:10px;align-items:baseline;}
+.wm-line-hi{background:rgba(59,130,246,0.08);border-radius:3px;margin:1px 0;}
+.wm-lnum{color:rgba(238,242,255,0.18);min-width:14px;text-align:right;font-size:9px;}
+.wm-tag{color:#60a5fa;}.wm-attr{color:#a78bfa;}.wm-str{color:#34d399;}.wm-txt{color:rgba(238,242,255,0.75);}
+.wm-cursor-line{display:flex;gap:10px;align-items:baseline;padding:1px 0;}
+.wm-cursor-block{width:7px;height:12px;background:var(--blue-bright);display:inline-block;animation:blink2 1s infinite;vertical-align:middle;}
+.wm-preview-side{padding:16px 14px;background:#0b1424;display:flex;flex-direction:column;gap:12px;}
+.wm-prev-label{font-size:9px;color:rgba(238,242,255,0.25);text-transform:uppercase;letter-spacing:1.5px;}
+.wm-prev-hero{background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(16,185,129,0.06));border:1px solid rgba(238,242,255,0.07);border-radius:8px;padding:14px;}
+.wm-prev-badge{font-size:8px;color:var(--green-bright);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.18);padding:2px 7px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+.wm-prev-h{font-family:'Playfair Display',serif;font-size:14px;line-height:1.3;margin-bottom:10px;}
+.wm-prev-btn{background:var(--blue);color:white;font-size:9px;padding:5px 12px;border-radius:20px;display:inline-block;}
+.wm-prev-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+.wm-prev-m{background:rgba(238,242,255,0.03);border:1px solid var(--border);border-radius:6px;padding:8px 6px;text-align:center;}
+.wm-prev-mv{font-family:'Playfair Display',serif;font-size:16px;line-height:1;}
+.wm-prev-ml{font-size:8px;color:var(--muted);margin-top:3px;}
+.wm-prev-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.wm-tag-pill{font-size:8px;padding:3px 8px;border-radius:20px;border:1px solid;}
+
+/* Ads dashboard in feature */
+.ads-dashboard-feat{background:#07101f;border:1px solid rgba(238,242,255,0.07);border-radius:14px;overflow:hidden;}
+.adf-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(238,242,255,0.02);}
+.adf-title{font-size:12px;font-weight:500;color:var(--parchment);}
+.adf-period{font-size:9px;color:var(--muted);background:rgba(238,242,255,0.04);border:1px solid var(--border);padding:3px 8px;border-radius:5px;}
+.adf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(238,242,255,0.05);}
+.adf-kpi{padding:12px 14px;background:#07101f;}
+.adf-kpi-l{font-size:9px;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.adf-kpi-v{font-family:'Playfair Display',serif;font-size:22px;color:var(--parchment);line-height:1;}
+.adf-kpi-v em{font-size:12px;font-style:normal;color:var(--blue-bright);}
+.adf-kpi-c{font-size:9px;margin-top:3px;}
+.adf-kpi-c.up{color:#4ade80;}.adf-kpi-c.dn{color:#f87171;}
+.adf-chart{padding:14px 16px;}
+.adf-chart-head{font-size:9px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.adf-legend{display:flex;gap:10px;}
+.adf-legend-item{display:flex;align-items:center;gap:3px;font-size:8px;color:var(--muted);}
+.adf-legend-dot{width:5px;height:5px;border-radius:50%;}
+.adf-bars-wrap{display:flex;align-items:flex-end;gap:4px;height:60px;}
+.adf-bar-g{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;}
+.adf-bar-pair{display:flex;gap:2px;align-items:flex-end;height:50px;}
+.adf-bar-b{flex:1;border-radius:2px 2px 0 0;background:var(--blue);opacity:0.75;}
+.adf-bar-g2{flex:1;border-radius:2px 2px 0 0;background:var(--green);opacity:0.75;}
+.adf-bar-lbl{font-size:7px;color:rgba(238,242,255,0.2);}
+.adf-row{display:flex;gap:8px;padding:0 16px 14px;}
+.adf-mini{flex:1;background:rgba(238,242,255,0.02);border:1px solid var(--border);border-radius:7px;padding:10px;}
+.adf-mini-l{font-size:8px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;}
+.adf-mini-v{font-size:14px;font-weight:500;color:var(--parchment);}
+.ai-tag{font-size:8px;color:var(--purple);background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.18);padding:2px 6px;border-radius:20px;margin-top:3px;display:inline-block;}
+
+/* STATS */
+#stats{padding:120px 80px;text-align:center;position:relative;overflow:hidden;}
+#stats::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 45% 55% at 30% 50%,rgba(59,130,246,0.07) 0%,transparent 65%),radial-gradient(ellipse 45% 55% at 70% 50%,rgba(16,185,129,0.055) 0%,transparent 65%);}
+.stats-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-bright);margin-bottom:16px;}
+.stats-headline{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,70px);margin-bottom:80px;line-height:1.1;}
+.stats-headline em{font-style:italic;color:var(--muted);}
+.stats-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:920px;margin:0 auto;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.stat-box{padding:48px 24px;background:rgba(238,242,255,0.02);border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background 0.3s;}
+.stat-box:last-child{border-right:none;}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity 0.3s;}
+.stat-box:nth-child(1)::before,.stat-box:nth-child(2)::before,.stat-box:nth-child(3)::before{background:linear-gradient(to right,var(--blue),transparent);}
+.stat-box:nth-child(4)::before{background:linear-gradient(to right,var(--green),transparent);}
+.stat-box:hover::before{opacity:1;}
+.stat-box:hover{background:rgba(59,130,246,0.04);}
+.stat-num{font-family:'Playfair Display',serif;font-size:64px;line-height:1;color:var(--parchment);}
+.stat-num em{font-style:normal;font-size:28px;}
+.stat-box:nth-child(1) .stat-num em,.stat-box:nth-child(2) .stat-num em,.stat-box:nth-child(3) .stat-num em{color:var(--blue-bright);}
+.stat-box:nth-child(4) .stat-num em{color:var(--green-bright);}
+.stat-label{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5;}
+
+/* FAQ */
+#faq{padding:120px 80px;border-top:1px solid var(--border);}
+.faq-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.faq-list{display:flex;flex-direction:column;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{padding:20px 0;font-size:14px;color:var(--parchment);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:color 0.2s;}
+.faq-q:hover{color:rgba(238,242,255,0.7);}
+.faq-icon{font-size:18px;color:var(--muted);transition:transform 0.3s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.faq-a p{font-size:13px;line-height:1.7;color:var(--muted);padding-bottom:20px;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-cta{border:1px solid var(--border);border-radius:14px;padding:48px 40px;background:rgba(59,130,246,0.03);display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden;}
+.faq-cta::before{content:'';position:absolute;bottom:-50px;right:-50px;width:250px;height:250px;background:radial-gradient(circle,rgba(16,185,129,0.09) 0%,transparent 65%);}
+.faq-cta h3{font-family:'Playfair Display',serif;font-size:32px;line-height:1.2;position:relative;z-index:1;}
+.faq-cta p{font-size:13px;color:var(--muted);line-height:1.7;position:relative;z-index:1;}
+
+/* FINAL CTA */
+#final-cta{padding:160px 80px;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--border);}
+#final-cta::before{content:'';position:absolute;bottom:0;left:25%;width:500px;height:500px;background:radial-gradient(ellipse at 50% 100%,rgba(59,130,246,0.16) 0%,transparent 60%);}
+#final-cta::after{content:'';position:absolute;bottom:0;right:15%;width:400px;height:400px;background:radial-gradient(ellipse at 50% 100%,rgba(16,185,129,0.11) 0%,transparent 60%);}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(46px,7vw,96px);line-height:0.95;margin-bottom:36px;position:relative;z-index:1;}
+.cta-title em{font-style:italic;color:rgba(238,242,255,0.25);}
+.cta-p{font-size:15px;color:var(--muted);max-width:420px;margin:0 auto 44px;line-height:1.7;position:relative;z-index:1;}
+.cta-actions{display:flex;gap:14px;justify-content:center;position:relative;z-index:1;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:60px 80px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;}
+.f-brand-name{font-family:'Playfair Display',serif;font-size:24px;font-style:italic;margin-bottom:12px;}
+.f-brand-name span{font-style:normal;color:var(--blue-bright);}
+.f-tagline{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.f-ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;color:rgba(238,242,255,0.16);}
+.f-col h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(238,242,255,0.2);margin-bottom:18px;}
+.f-links{display:flex;flex-direction:column;gap:10px;}
+.f-links a{font-size:13px;color:rgba(238,242,255,0.36);text-decoration:none;transition:color 0.2s;}
+.f-links a:hover{color:var(--parchment);}
+.f-bottom{grid-column:1/-1;border-top:1px solid var(--border);padding-top:28px;display:flex;justify-content:space-between;}
+.f-copy{font-size:11px;color:rgba(238,242,255,0.14);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);}
+.reveal.in{opacity:1;transform:translateY(0);transition:all 0.8s cubic-bezier(0.16,1,0.3,1);}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}.nav-links{display:none;}
+  .feature-block,.faq-inner,.stats-numbers{grid-template-columns:1fr;}
+  #stats,#faq,#final-cta,footer{padding-left:20px;padding-right:20px;}
+  .feature-block{padding:60px 20px;gap:40px;}
+  footer{grid-template-columns:1fr 1fr;}
+  .feat-title{font-size:clamp(30px,7vw,48px);}
+  .cta-title{font-size:clamp(40px,10vw,72px);}
+  .stats-headline{font-size:clamp(32px,8vw,56px);margin-bottom:48px;}
+}
+
+@media(max-width:600px){
+  /* NAV */
+  nav{padding:0 16px;height:52px;}
+  .nav-logo{font-size:17px;}
+  .lang-toggle{margin-left:8px;}
+  .lang-btn{padding:4px 10px;font-size:10px;}
+
+  /* HERO */
+  .hero-title{font-size:clamp(44px,12vw,72px);letter-spacing:-2px;}
+  .hero-sub{font-size:14px;padding:0 16px;}
+  .hero-cta{flex-direction:column;gap:10px;width:100%;padding:0 20px;}
+  .btn-blue,.btn-ghost{width:100%;text-align:center;padding:14px 20px;}
+  .hero-logos{gap:16px;padding:14px 20px;flex-wrap:wrap;justify-content:flex-start;}
+  .hero-logo-item{font-size:9px;letter-spacing:1px;}
+  .hero-logos-label{font-size:9px;}
+  .hero-badge{font-size:10px;margin-bottom:24px;}
+
+  /* WHAT WE OFFER */
+  #what-we-offer{padding:80px 0 60px;}
+  .offer-head{padding:0 20px;margin-bottom:36px;}
+  .offer-headline{font-size:clamp(36px,9vw,56px);letter-spacing:-1px;}
+  .svc-list-wrap{padding:0 20px;}
+
+  /* SERVICE ROWS — full mobile rethink */
+  .svc-item{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:20px 0;
+    gap:12px;
+    position:relative;
+  }
+  .svc-left{
+    flex-direction:row;
+    align-items:flex-start;
+    gap:14px;
+    width:100%;
+  }
+  .svc-num{
+    font-size:10px;
+    min-width:18px;
+    padding-top:6px;
+    flex-shrink:0;
+  }
+  .svc-name{font-size:20px;}
+  .svc-desc{font-size:12px;line-height:1.5;}
+  .svc-right{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:10px;
+    padding-left:32px;
+    width:100%;
+  }
+  .svc-pill{font-size:9px;padding:3px 10px;white-space:nowrap;}
+  .svc-arrow{
+    opacity:1 !important;
+    margin-left:auto;
+    font-size:14px;
+    color:rgba(240,244,255,0.3);
+  }
+  .svc-item::before{display:none;}
+
+  /* FEATURE BLOCKS */
+  .feature-block{padding:48px 20px;gap:32px;}
+  .feature-block.flip .feat-text{order:1;}
+  .feature-block.flip .feat-visual{order:2;}
+  .feat-title{font-size:clamp(28px,8vw,42px);}
+  .feat-desc{font-size:13px;}
+  .feat-tag-line{font-size:9px;}
+  .feat-bullets{gap:6px;}
+  .feat-bullet{font-size:12px;}
+
+  /* STATS */
+  #stats{padding:60px 20px;}
+  .stats-numbers{grid-template-columns:1fr 1fr;border-radius:10px;}
+  .stat-box{padding:28px 16px;border-right:1px solid var(--border);}
+  .stat-box:nth-child(2){border-right:none;}
+  .stat-box:nth-child(3){border-top:1px solid var(--border);}
+  .stat-box:nth-child(4){border-top:1px solid var(--border);border-right:none;}
+  .stat-num{font-size:48px;}
+  .stat-num em{font-size:22px;}
+  .stat-label{font-size:11px;}
+  .stats-headline{font-size:clamp(28px,8vw,48px);margin-bottom:36px;}
+  .stats-eyebrow{font-size:9px;}
+
+  /* FAQ */
+  #faq{padding:60px 20px;}
+  .faq-inner{gap:32px;}
+  .feat-title{margin-bottom:36px !important;}
+  .faq-q{font-size:13px;}
+  .faq-cta{padding:28px 24px;}
+  .faq-cta h3{font-size:26px;}
+
+  /* FINAL CTA */
+  #final-cta{padding:80px 20px;}
+  .cta-title{font-size:clamp(38px,10vw,64px);line-height:1.0;}
+  .cta-p{font-size:14px;}
+  .cta-actions{flex-direction:column;align-items:center;gap:10px;}
+  .cta-actions .btn-blue,.cta-actions .btn-ghost{width:100%;max-width:320px;text-align:center;}
+
+  /* FOOTER */
+  footer{grid-template-columns:1fr;gap:32px;padding:40px 20px;}
+  .f-bottom{flex-direction:column;gap:8px;text-align:center;}
+
+  /* GLASS CARDS — no tilt on mobile */
+  .glass-card,.web-mockup-feat{transform:none !important;}
+
+  /* WEB MOCKUP — stack on mobile */
+  .wm-split{grid-template-columns:1fr;}
+  .wm-code-side{border-right:none;border-bottom:1px solid rgba(238,242,255,0.07);}
+
+  /* ADS — compact on mobile */
+  .ads-kpi-grid,.ads-kpi-grid2{grid-template-columns:1fr 1fr;}
+  .ads-kpi-val{font-size:15px;}
+  .ads-charts-row{grid-template-columns:1fr;}
+
+  /* WORKFLOW */
+  .wf-trig{min-width:80px;font-size:9px;}
+  .wf-step{font-size:9px;padding:8px 4px;}
+
+  /* HERO LOGOS */
+  .hero-logos{display:none;}
+}
+
+
+/* ═══════════════════════════════
+   MOTION LAYER
+═══════════════════════════════ */
+
+/* Scroll progress bar */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,var(--blue),var(--green-bright));z-index:9999;width:0%;transition:width 0.08s linear;}
+
+/* Cursor glow */
+.cursor-glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.055) 0%,transparent 68%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left 1s cubic-bezier(0.25,0.46,0.45,0.94),top 1s cubic-bezier(0.25,0.46,0.45,0.94);}
+
+/* Ambient drifting orbs */
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(90px);animation:orbDrift linear infinite;}
+.orb-1{width:700px;height:700px;background:rgba(59,130,246,0.07);top:-250px;left:-250px;animation-duration:28s;}
+.orb-2{width:600px;height:600px;background:rgba(16,185,129,0.055);bottom:-200px;right:-200px;animation-duration:34s;animation-delay:-17s;}
+@keyframes orbDrift{
+  0%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(70px,50px) scale(1.06)}
+  50%{transform:translate(25px,100px) scale(0.96)}
+  75%{transform:translate(-40px,35px) scale(1.04)}
+  100%{transform:translate(0,0) scale(1)}
+}
+
+/* Reveal — blur + slide */
+.reveal{opacity:0;transform:translateY(36px);filter:blur(5px);}
+.reveal.in{opacity:1;transform:translateY(0);filter:blur(0);transition:opacity 0.85s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1),filter 0.65s ease;}
+
+/* Feature text — slide from left/right */
+.feat-text{opacity:0;transform:translateX(-32px);}
+.feat-text.in{opacity:1;transform:translateX(0);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1);}
+.feature-block.flip .feat-text{transform:translateX(32px);}
+.feature-block.flip .feat-text.in{transform:translateX(0);}
+
+/* Feature visuals — opposite direction */
+.feat-visual{opacity:0;transform:translateX(40px);}
+.feat-visual.in{opacity:1;transform:translateX(0);transition:opacity 1s cubic-bezier(0.16,1,0.3,1) 0.12s,transform 1s cubic-bezier(0.16,1,0.3,1) 0.12s;}
+.feature-block.flip .feat-visual{transform:translateX(-40px);}
+.feature-block.flip .feat-visual.in{transform:translateX(0);}
+
+/* Service rows stagger */
+.svc-item{opacity:0;transform:translateX(-16px);}
+.svc-item.in{opacity:1;transform:translateX(0);transition:opacity 0.55s cubic-bezier(0.16,1,0.3,1),transform 0.55s cubic-bezier(0.16,1,0.3,1);}
+
+/* Service row left accent bar */
+.svc-item{position:relative;}
+.svc-item::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:0;background:var(--blue-bright);border-radius:2px;transition:width 0.25s cubic-bezier(0.16,1,0.3,1);opacity:0.6;}
+.svc-item:hover::before{width:2px;}
+
+/* Stat boxes scale in */
+.stat-box{opacity:0;transform:scale(0.85) translateY(18px);}
+.stat-box.in{opacity:1;transform:scale(1) translateY(0);transition:opacity 0.65s cubic-bezier(0.16,1,0.3,1),transform 0.65s cubic-bezier(0.16,1,0.3,1);}
+.stat-box:hover .stat-num{animation:nudgeUp 0.45s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes nudgeUp{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}}
+
+/* FAQ items */
+.faq-item{opacity:0;transform:translateY(14px);}
+.faq-item.in{opacity:1;transform:translateY(0);transition:opacity 0.5s ease,transform 0.5s ease;}
+
+/* Footer columns */
+.f-col,.footer-brand-col{opacity:0;transform:translateY(22px);}
+.f-col.in,.footer-brand-col.in{opacity:1;transform:translateY(0);transition:opacity 0.65s ease,transform 0.65s ease;}
+
+/* CTA section text */
+.cta-title{position:relative;}
+
+/* Button shimmer */
+.btn-blue{position:relative;overflow:hidden;}
+.btn-blue::after{content:'';position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);transform:skewX(-18deg);animation:shimmer 3.8s ease-in-out infinite;}
+@keyframes shimmer{0%{left:-120%}55%{left:160%}100%{left:160%}}
+
+/* Nav underline slide */
+.nav-link{position:relative;}
+.nav-link::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:1px;background:var(--blue-bright);transform:scaleX(0);transition:transform 0.22s cubic-bezier(0.16,1,0.3,1);transform-origin:center;}
+.nav-link:hover::after{transform:scaleX(1);}
+
+/* Glass card hover glow */
+.glass-card,.web-mockup-feat,.ads-dashboard-feat{transition:box-shadow 0.4s ease,border-color 0.4s ease;}
+.glass-card:hover{box-shadow:0 0 45px rgba(59,130,246,0.12);border-color:rgba(96,165,250,0.22);}
+
+/* Counter glow pop when done */
+@keyframes glowPop{0%{text-shadow:none}40%{text-shadow:0 0 28px rgba(96,165,250,0.65)}100%{text-shadow:none}}
+.counter.done{animation:glowPop 0.9s ease;}
+
+/* Hero badge ring pulse */
+.hero-badge-dot{position:relative;}
+.hero-badge-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--blue-bright);animation:ringFade 2s ease-out infinite;opacity:0;}
+@keyframes ringFade{0%{transform:scale(1);opacity:0.7}100%{transform:scale(2.5);opacity:0}}
+
+/* Particle morph — override original to be more alive */
+.particle{animation-timing-function:cubic-bezier(0.25,0.46,0.45,0.94);}
+
+/* Hero title chars */
+.char{display:inline-block;animation:charIn 0.6s cubic-bezier(0.16,1,0.3,1) both;}
+@keyframes charIn{from{opacity:0;transform:translateY(20px) rotateX(40deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+
+/* Section divider shimmer line */
+.feature-block::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(96,165,250,0.15),rgba(52,211,153,0.1),transparent);}
+
+/* Wm code cursor blink — already exists, just making sure */
+.wm-cursor-block{animation:blink2 0.9s steps(1) infinite;}
+
+/* Faq open transition */
+.faq-a{transition:max-height 0.45s cubic-bezier(0.16,1,0.3,1);}
+
+/* svc-item pill bounce on hover */
+.svc-pill{transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),opacity 0.2s;}
+.svc-item:hover .svc-pill{transform:scale(1.06);}
+
+/* LANGUAGE TOGGLE */
+.lang-toggle{display:flex;align-items:center;gap:6px;margin-left:16px;background:rgba(240,244,255,0.06);border:1px solid rgba(240,244,255,0.1);border-radius:100px;padding:3px;}
+.lang-btn{font-size:11px;font-weight:500;padding:5px 14px;border-radius:100px;border:none;cursor:pointer;transition:all 0.2s;background:transparent;color:rgba(240,244,255,0.4);letter-spacing:0.5px;}
+.lang-btn.active{background:var(--blue);color:white;box-shadow:0 0 12px rgba(59,130,246,0.35);}
+[dir="rtl"] .nav-links{flex-direction:row-reverse;}
+[dir="rtl"] .feat-text{transform:translateX(32px);}
+[dir="rtl"] .feat-text.in{transform:translateX(0);}
+[dir="rtl"] .feature-block.flip .feat-text{transform:translateX(-32px);}
+[dir="rtl"] .feat-visual{transform:translateX(-40px);}
+[dir="rtl"] .feat-visual.in{transform:translateX(0);}
+[dir="rtl"] .feature-block.flip .feat-visual{transform:translateX(40px);}
+[dir="rtl"] .svc-item{flex-direction:row-reverse;}
+[dir="rtl"] .svc-left{flex-direction:row-reverse;}
+[dir="rtl"] .svc-item::before{left:auto;right:0;}
+[dir="rtl"] .offer-tag::before{display:none;}
+[dir="rtl"] .feat-tag-line::before{display:none;}
+[dir="rtl"] .msg.usr{font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;text-align:right;}
+[dir="rtl"] .msg.ai{direction:rtl;text-align:right;}
+.ar-only{display:none;}
+.en-only{display:inline;}
+[dir="rtl"] .ar-only{display:inline;}
+[dir="rtl"] .en-only{display:none;}
+.ar-block{display:none;}
+.en-block{display:block;}
+[dir="rtl"] .ar-block{display:block;}
+[dir="rtl"] .en-block{display:none;}
+
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProg"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-trail" id="trail"></div>
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><em>Thaki</em><span>AI</span></a>
+  <div class="nav-links">
+    <a href="#what-we-offer" class="nav-link"><span class="en-only">Services</span><span class="ar-only">خدماتنا</span></a>
+    <a href="#chatbot" class="nav-link"><span class="en-only">AI Chatbot</span><span class="ar-only">شات بوت AI</span></a>
+    <a href="#automation" class="nav-link"><span class="en-only">Automation</span><span class="ar-only">الأتمتة</span></a>
+    <a href="#local-ai" class="nav-link"><span class="en-only">Local AI</span><span class="ar-only">AI المحلي</span></a>
+    <a href="#web-dev" class="nav-link"><span class="en-only">Web & Apps</span><span class="ar-only">مواقع وتطبيقات</span></a>
+    <a href="#social" class="nav-link"><span class="en-only">Social & Ads</span><span class="ar-only">سوشيال وإعلانات</span></a>
+    <a href="#" class="nav-link"><span class="en-only">Case Studies</span><span class="ar-only">دراسات حالة</span></a>
+    <a href="#" class="nav-link"><span class="en-only">About</span><span class="ar-only">من نحن</span></a>
+    <a href="#" class="nav-link"><span class="en-only">Blog</span><span class="ar-only">المدونة</span></a>
+    <a href="#final-cta" class="nav-cta en-only">Book Free Call</a><a href="#final-cta" class="nav-cta ar-only">احجز مجاناً</a>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">ع</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-atmo"></div>
+  <div class="hero-beam"></div>
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    <span class="en-only"><em>Now live in Kuwait</em> — AI for every business →</span><span class="ar-only"><em>متوفرون في الكويت</em> — الذكاء الاصطناعي لكل عمل ←</span>
+  </div>
+  <h1 class="hero-title"><span class="en-only">Your business,<br>on <em>autopilot.</em></span><span class="ar-only">عملك،<br>على <em>طيار آلي.</em></span></h1>
+  <p class="hero-sub"><span class="en-only">Thaki AI builds <strong>custom AI systems</strong> for Kuwait businesses — chatbots, automation, local AI, websites, and social media.</span><span class="ar-only">ذكي AI تبني <strong>أنظمة ذكاء اصطناعي مخصصة</strong> للأعمال الكويتية — شات بوت، أتمتة، AI محلي، مواقع وسوشيال ميديا.</span></p>
+  <div class="hero-cta">
+    <a href="#final-cta" class="btn-blue"><span class="en-only">Book Free Call →</span><span class="ar-only">احجز مجاناً ←</span></a>
+    <a href="#what-we-offer" class="btn-ghost"><span class="en-only">See what we offer</span><span class="ar-only">اكتشف خدماتنا</span></a>
+  </div>
+  <div class="hero-logos">
+    <span class="hero-logos-label"><span class="en-only">Serving Kuwait</span><span class="ar-only">نخدم الكويت</span></span>
+    <span class="hero-logo-item"><span class="en-only">Restaurants</span><span class="ar-only">المطاعم</span></span>
+    <span class="hero-logo-item"><span class="en-only">Clinics</span><span class="ar-only">العيادات</span></span>
+    <span class="hero-logo-item"><span class="en-only">Salons</span><span class="ar-only">الصالونات</span></span>
+    <span class="hero-logo-item"><span class="en-only">Real Estate</span><span class="ar-only">العقارات</span></span>
+    <span class="hero-logo-item"><span class="en-only">Retail</span><span class="ar-only">التجزئة</span></span>
+    <span class="hero-logo-item"><span class="en-only">Law Firms</span><span class="ar-only">مكاتب المحامين</span></span>
+    <span class="hero-logo-item"><span class="en-only">Gyms</span><span class="ar-only">الجيمات</span></span>
+  </div>
+</section>
+
+<!-- ══ WHAT WE OFFER — MINIMAL LIST ══ -->
+<section id="what-we-offer">
+  <div class="offer-head">
+    <div class="offer-tag reveal"><span class="en-only">What We Build</span><span class="ar-only">ما نبنيه</span></div>
+    <h2 class="offer-headline reveal"><span class="en-only">AI that works<br><em>while you don't.</em></span><span class="ar-only">الذكاء الاصطناعي يعمل<br><em>حتى وأنت نايم.</em></span></h2>
+  </div>
+
+  <div class="svc-list-wrap reveal">
+    <div class="svc-divider"></div>
+    <div class="svc-row">
+      <a href="#chatbot" class="svc-item">
+        <div class="svc-left">
+          <div class="svc-num">01</div>
+          <div class="svc-info">
+            <div class="svc-name"><span class="en-only">AI Chatbot</span><span class="ar-only">شات بوت الذكاء الاصطناعي</span></div>
+            <div class="svc-desc"><span class="en-only">Bilingual Arabic &amp; English · 24/7 · WhatsApp, Instagram, website.</span><span class="ar-only">عربي وإنجليزي · ٢٤/٧ · واتساب، إنستغرام، الموقع.</span></div>
+          </div>
+        </div>
+        <div class="svc-right">
+          <span class="svc-pill svc-pill-blue"><span class="en-only">Always on</span><span class="ar-only">دايم شغال</span></span>
+          <span class="svc-arrow">→</span>
+        </div>
+      </a>
+      <a href="#automation" class="svc-item">
+        <div class="svc-left">
+          <div class="svc-num">02</div>
+          <div class="svc-info">
+            <div class="svc-name"><span class="en-only">AI Automation</span><span class="ar-only">أتمتة الذكاء الاصطناعي</span></div>
+            <div class="svc-desc"><span class="en-only">The future is here — automate every workflow, eliminate the grind.</span><span class="ar-only">المستقبل هنا — أتمت كل شيء، وتخلص من الروتين.</span></div>
+          </div>
+        </div>
+        <div class="svc-right">
+          <span class="svc-pill svc-pill-purple"><span class="en-only">Fully automated</span><span class="ar-only">أتمتة كاملة</span></span>
+          <span class="svc-arrow">→</span>
+        </div>
+      </a>
+      <a href="#local-ai" class="svc-item">
+        <div class="svc-left">
+          <div class="svc-num">03</div>
+          <div class="svc-info">
+            <div class="svc-name"><span class="en-only">Local AI</span><span class="ar-only">الذكاء الاصطناعي المحلي</span></div>
+            <div class="svc-desc"><span class="en-only">Private AI on your own servers. Zero cloud, zero risk.</span><span class="ar-only">الذكاء الاصطناعي الخاص على سيرفراتك. بدون كلاود، بدون مخاطر.</span></div>
+          </div>
+        </div>
+        <div class="svc-right">
+          <span class="svc-pill svc-pill-orange"><span class="en-only">100% Private</span><span class="ar-only">١٠٠٪ خاص</span></span>
+          <span class="svc-arrow">→</span>
+        </div>
+      </a>
+      <a href="#web-dev" class="svc-item">
+        <div class="svc-left">
+          <div class="svc-num">04</div>
+          <div class="svc-info">
+            <div class="svc-name"><span class="en-only">Web &amp; Apps</span><span class="ar-only">مواقع وتطبيقات</span></div>
+            <div class="svc-desc"><span class="en-only">Fast, Arabic-first sites and apps with AI from day one.</span><span class="ar-only">مواقع وتطبيقات سريعة بالعربي مع AI من أول يوم.</span></div>
+          </div>
+        </div>
+        <div class="svc-right">
+          <span class="svc-pill svc-pill-green"><span class="en-only">Live in 7 days</span><span class="ar-only">خلال ٧ أيام</span></span>
+          <span class="svc-arrow">→</span>
+        </div>
+      </a>
+      <a href="#social" class="svc-item">
+        <div class="svc-left">
+          <div class="svc-num">05</div>
+          <div class="svc-info">
+            <div class="svc-name"><span class="en-only">Social &amp; Ads</span><span class="ar-only">سوشيال وإعلانات</span></div>
+            <div class="svc-desc"><span class="en-only">AI-managed campaigns. Weekly reports. Average 4× ROAS.</span><span class="ar-only">حملات يديرها الذكاء الاصطناعي. تقارير أسبوعية. متوسط ROAS أربعة أضعاف.</span></div>
+          </div>
+        </div>
+        <div class="svc-right">
+          <span class="svc-pill svc-pill-blue"><span class="en-only">4× ROAS</span><span class="ar-only">٤ أضعاف ROAS</span></span>
+          <span class="svc-arrow">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 1: CHATBOT -->
+<section id="chatbot" class="feature-block bg-blue reveal">
+  <div class="feat-text">
+    <div class="feat-tag-line ftl-blue"><span class="en-only">AI Chatbot</span><span class="ar-only">شات بوت الذكاء الاصطناعي</span></div>
+    <h2 class="feat-title"><span class="en-only">Replies at 3am.<br><em>In any language.</em></span><span class="ar-only">يرد الساعة ٣ فجر.<br><em>بأي لغة.</em></span></h2>
+    <p class="feat-desc"><span class="en-only">A fully trained AI agent for WhatsApp, Instagram, or your website. Fluently bilingual in Arabic and English — books appointments, qualifies leads and answers questions 24/7.</span><span class="ar-only">وكيل ذكاء اصطناعي مدرب بالكامل على واتساب وإنستغرام وموقعك. ثنائي اللغة — يحجز مواعيد، يؤهل عملاء، ويجيب على كل الأسئلة ٢٤/٧.</span></p>
+    <ul class="feat-bullets">
+      <li class="feat-bullet fb-blue"><span class="en-only">Fully bilingual — Arabic &amp; English, Gulf dialect</span><span class="ar-only">ثنائي اللغة — عربي وإنجليزي، لهجة خليجية</span></li>
+      <li class="feat-bullet fb-blue"><span class="en-only">WhatsApp, website &amp; Instagram DMs</span><span class="ar-only">واتساب، الموقع وإنستغرام</span></li>
+      <li class="feat-bullet fb-blue"><span class="en-only">Books appointments automatically</span><span class="ar-only">يحجز المواعيد تلقائياً</span></li>
+      <li class="feat-bullet fb-blue"><span class="en-only">Qualifies and scores every lead</span><span class="ar-only">يؤهل ويقيّم كل عميل</span></li>
+    </ul>
+    <a href="#final-cta" class="feat-link"><span class="en-only">Get your chatbot →</span><span class="ar-only">احصل على شات بوتك ←</span></a>
+  </div>
+  <div class="feat-visual">
+    <div class="en-block"><div class="glass-card">
+      <div class="glass-topbar"><div class="g-dot r"></div><div class="g-dot y"></div><div class="g-dot g"></div><span class="g-label">WhatsApp AI Bot</span><span class="g-live">● Online</span></div>
+      <div class="chat-messages">
+        <div class="msg usr" style="direction:ltr;text-align:left;font-family:inherit;">Hey, what slots do you have available on Saturday?</div>
+        <div class="msg ai"><div class="msg-meta">AI Bot · Now</div>Hey! 👋 We have 2pm and 4pm available this Saturday — which works for you?</div>
+        <div class="msg usr" style="direction:ltr;text-align:left;font-family:inherit;">4pm sounds great, book it for me</div>
+        <div class="msg ai"><div class="msg-meta">AI Bot · Now</div>✅ Done! You're booked for Saturday at 4pm. Confirmation sent to your WhatsApp 🎉</div>
+        <div class="typing-ind"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
+      </div>
+    </div></div><div class="ar-block"><div class="glass-card">
+      <div class="glass-topbar"><div class="g-dot r"></div><div class="g-dot y"></div><div class="g-dot g"></div><span class="g-label">واتساب بوت الذكاء الاصطناعي</span><span class="g-live">● متصل</span></div>
+      <div class="chat-messages" style="direction:rtl;">
+        <div class="msg usr" style="font-family:'Noto Kufi Arabic',sans-serif;align-self:flex-start;border-radius:4px 11px 11px 11px;">هلا، وش عندكم مواعيد السبت؟</div>
+        <div class="msg ai" style="font-family:'Noto Kufi Arabic',sans-serif;align-self:flex-end;border-radius:11px 4px 11px 11px;text-align:right;"><div class="msg-meta">بوت الذكاء الاصطناعي · الآن</div>هلا! 👋 عندنا الساعة ٢ ظهر و٤ عصر السبت — أيهم يناسبك؟</div>
+        <div class="msg usr" style="font-family:'Noto Kufi Arabic',sans-serif;align-self:flex-start;border-radius:4px 11px 11px 11px;">الساعة ٤ زينة، احجزها لي</div>
+        <div class="msg ai" style="font-family:'Noto Kufi Arabic',sans-serif;align-self:flex-end;border-radius:11px 4px 11px 11px;text-align:right;"><div class="msg-meta">بوت الذكاء الاصطناعي · الآن</div>✅ تمام! حجزت لك السبت الساعة ٤ عصر. راح يوصلك تأكيد على واتساب 🎉</div>
+        <div class="typing-ind" style="align-self:flex-end;"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- FEATURE 2: AUTOMATION -->
+<section id="automation" class="feature-block flip bg-purple reveal">
+  <div class="feat-text">
+    <div class="feat-tag-line ftl-purple"><span class="en-only">AI Automation</span><span class="ar-only">أتمتة الذكاء الاصطناعي</span></div>
+    <h2 class="feat-title"><span class="en-only">Automate one task<br><em>or everything.</em></span><span class="ar-only">أتمت مهمة واحدة<br><em>أو كل شيء.</em></span></h2>
+    <p class="feat-desc"><span class="en-only">We connect all your business tools and replace repetitive manual work with intelligent workflows. From a single follow-up to full business automation — your team works 3× faster.</span><span class="ar-only">نربط كل أدوات عملك ونستبدل العمل اليدوي بسير عمل ذكية. من متابعة واحدة إلى أتمتة كاملة — فريقك يعمل ٣ أضعاف أسرع.</span></p>
+    <ul class="feat-bullets">
+      <li class="feat-bullet fb-purple">Automate lead follow-ups & CRM updates</li>
+      <li class="feat-bullet fb-purple">Auto-generate reports & morning briefings</li>
+      <li class="feat-bullet fb-purple"><span class="en-only">Connect WhatsApp, Notion, Google, Instagram</span><span class="ar-only">ربط واتساب ونوشن وجوجل وإنستغرام</span></li>
+      <li class="feat-bullet fb-purple"><span class="en-only">Up to 90% of repetitive tasks eliminated</span><span class="ar-only">حتى ٩٠٪ من المهام المتكررة تختفي</span></li>
+    </ul>
+    <a href="#final-cta" class="feat-link"><span class="en-only">Automate your business →</span><span class="ar-only">أتمت عملك ←</span></a>
+  </div>
+  <div class="feat-visual">
+    <div class="en-block"><div class="glass-card">
+      <div class="glass-topbar"><div class="g-dot r"></div><div class="g-dot y"></div><div class="g-dot g"></div><span class="g-label">n8n Workflow · Live</span><span style="margin-left:auto;font-size:9px;color:var(--purple);background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.18);padding:2px 8px;border-radius:20px;">12 active</span></div>
+      <div class="workflow-demo">
+        <div class="wf-row"><div class="wf-trig" style="color:var(--purple);background:rgba(167,139,250,0.07);">📩 New Lead</div><div class="wf-steps"><div class="wf-step"><span class="wa">›</span>🤖 Score</div><div class="wf-step"><span class="wa">›</span>📋 CRM</div><div class="wf-step"><span class="wa">›</span>✅ WA</div></div></div>
+        <div class="wf-row"><div class="wf-trig" style="color:var(--blue-bright);background:rgba(59,130,246,0.07);">📅 7am Daily</div><div class="wf-steps"><div class="wf-step"><span class="wa">›</span>🤖 Brief</div><div class="wf-step"><span class="wa">›</span>📊 Report</div><div class="wf-step"><span class="wa">›</span>📱 Send</div></div></div>
+        <div class="wf-row"><div class="wf-trig" style="color:var(--green-bright);background:rgba(16,185,129,0.06);">🛒 New Order</div><div class="wf-steps"><div class="wf-step"><span class="wa">›</span>📧 Invoice</div><div class="wf-step"><span class="wa">›</span>📦 Confirm</div><div class="wf-step"><span class="wa">›</span>✅ Done</div></div></div>
+        <div class="wf-stat">
+          <div class="wf-stat-item"><div class="wf-stat-v" style="color:var(--purple);">90%</div><div class="wf-stat-l">Automated</div></div>
+          <div class="wf-stat-item"><div class="wf-stat-v" style="color:var(--blue-bright);">3×</div><div class="wf-stat-l">Faster</div></div>
+          <div class="wf-stat-item"><div class="wf-stat-v" style="color:var(--green-bright);">24/7</div><div class="wf-stat-l">Always On</div></div>
+        </div>
+      </div>
+    </div></div><div class="ar-block"><div class="glass-card">
+      <div class="glass-topbar"><div class="g-dot r"></div><div class="g-dot y"></div><div class="g-dot g"></div><span class="g-label">سير العمل التلقائي · مباشر</span><span style="margin-left:auto;font-size:9px;color:var(--purple);background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.18);padding:2px 8px;border-radius:20px;">١٢ نشط</span></div>
+      <div class="workflow-demo">
+        <div class="wf-row"><div class="wf-trig" style="color:var(--purple);background:rgba(167,139,250,0.07);font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;">📩 عميل جديد</div><div class="wf-steps"><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>🤖 تقييم</div><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>📋 CRM</div><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>✅ واتساب</div></div></div>
+        <div class="wf-row"><div class="wf-trig" style="color:var(--blue-bright);background:rgba(59,130,246,0.07);font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;">📅 يومياً ٧ص</div><div class="wf-steps"><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>🤖 بريفينج</div><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>📊 تقرير</div><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>📱 إرسال</div></div></div>
+        <div class="wf-row"><div class="wf-trig" style="color:var(--green-bright);background:rgba(16,185,129,0.06);font-family:'Noto Kufi Arabic',sans-serif;direction:rtl;">🛒 طلب جديد</div><div class="wf-steps"><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>📧 فاتورة</div><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>📦 تأكيد</div><div class="wf-step" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;"><span class="wa">›</span>✅ تم</div></div></div>
+        <div class="wf-stat">
+          <div class="wf-stat-item"><div class="wf-stat-v" style="color:var(--purple);">٩٠٪</div><div class="wf-stat-l" style="font-family:'Noto Kufi Arabic',sans-serif;">أتمتة</div></div>
+          <div class="wf-stat-item"><div class="wf-stat-v" style="color:var(--blue-bright);">٣×</div><div class="wf-stat-l" style="font-family:'Noto Kufi Arabic',sans-serif;">أسرع</div></div>
+          <div class="wf-stat-item"><div class="wf-stat-v" style="color:var(--green-bright);">٢٤/٧</div><div class="wf-stat-l" style="font-family:'Noto Kufi Arabic',sans-serif;">دايم شغال</div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- FEATURE 3: LOCAL AI -->
+<section id="local-ai" class="feature-block bg-orange reveal">
+  <div class="feat-text">
+    <div class="feat-tag-line ftl-orange"><span class="en-only">Local AI Installation</span><span class="ar-only">تركيب الذكاء الاصطناعي المحلي</span></div>
+    <h2 class="feat-title"><span class="en-only">Your own AI.<br><em>Your servers.</em></span><span class="ar-only">الذكاء الاصطناعي الخاص بك.<br><em>على سيرفراتك.</em></span></h2>
+    <p class="feat-desc"><span class="en-only">We install and configure private, on-premise AI models directly on your business servers. Your data never leaves your building — full control, zero cloud dependency.</span><span class="ar-only">نثبّت نماذج الذكاء الاصطناعي الخاصة مباشرة على سيرفرات عملك. بياناتك لا تغادر أبداً — تحكم كامل، بدون كلاود.</span></p>
+    <ul class="feat-bullets">
+      <li class="feat-bullet fb-orange"><span class="en-only">100% private — data never leaves your servers</span><span class="ar-only">١٠٠٪ خاص — البيانات لا تغادر سيرفراتك</span></li>
+      <li class="feat-bullet fb-orange">Trained on your business knowledge & documents</li>
+      <li class="feat-bullet fb-orange"><span class="en-only">Arabic language support built in</span><span class="ar-only">دعم اللغة العربية مدمج</span></li>
+      <li class="feat-bullet fb-orange"><span class="en-only">Works offline — no internet dependency</span><span class="ar-only">يعمل بدون إنترنت</span></li>
+    </ul>
+    <a href="#final-cta" class="feat-link"><span class="en-only">Install private AI →</span><span class="ar-only">ركّب الذكاء الاصطناعي الخاص ←</span></a>
+  </div>
+  <div class="feat-visual">
+    <div class="en-block"><div class="glass-card">
+      <div class="glass-topbar"><div class="g-dot r"></div><div class="g-dot y"></div><div class="g-dot g"></div><span class="g-label">Local AI · Private Server</span><span style="margin-left:auto;font-size:9px;color:var(--orange);background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);padding:2px 8px;border-radius:20px;">🔒 Private</span></div>
+      <div class="terminal-box">
+        <span class="t-g">✓</span> <span class="t-w">Ollama installed on your server</span><br>
+        <span class="t-g">✓</span> <span class="t-w">Qwen 2.5 14B model loaded (9.2 GB)</span><br>
+        <span class="t-g">✓</span> <span class="t-w">Fine-tuned on your business data</span><br>
+        <span class="t-g">✓</span> <span class="t-b">Arabic language pack: active</span><br>
+        <span class="t-g">✓</span> <span class="t-b">Private API: http://192.168.1.10:11434</span><br>
+        <span class="t-d">─────────────────────────────────</span><br>
+        <span class="t-y">Status:</span> <span class="t-g">● Running</span> <span class="t-d">(uptime: 99.9%)</span><br>
+        <span class="t-y">Privacy:</span> <span class="t-g">100% local — zero cloud</span><br>
+        <span class="t-y">Speed:</span> <span class="t-w">~120 tokens/sec</span><br>
+        <span class="t-d">$ </span><span class="t-w">_</span><span class="t-cursor"></span>
+      </div>
+    </div></div><div class="ar-block"><div class="glass-card">
+      <div class="glass-topbar"><div class="g-dot r"></div><div class="g-dot y"></div><div class="g-dot g"></div><span class="g-label" style="font-family:'Noto Kufi Arabic',sans-serif;">الذكاء الاصطناعي المحلي · سيرفر خاص</span><span style="margin-left:auto;font-size:9px;color:var(--orange);background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);padding:2px 8px;border-radius:20px;">🔒 خاص</span></div>
+      <div class="terminal-box">
+        <span class="t-g">✓</span> <span class="t-w">تم تثبيت Ollama على سيرفرك</span><br>
+        <span class="t-g">✓</span> <span class="t-w">تم تحميل نموذج Qwen 2.5 14B (9.2 GB)</span><br>
+        <span class="t-g">✓</span> <span class="t-w">تم الضبط على بيانات عملك</span><br>
+        <span class="t-g">✓</span> <span class="t-b">حزمة اللغة العربية: مفعّلة</span><br>
+        <span class="t-g">✓</span> <span class="t-b">API الخاص: http://192.168.1.10:11434</span><br>
+        <span class="t-d">─────────────────────────────────</span><br>
+        <span class="t-y">الحالة:</span> <span class="t-g">● يعمل</span> <span class="t-d">(uptime: 99.9٪)</span><br>
+        <span class="t-y">الخصوصية:</span> <span class="t-g">١٠٠٪ محلي — بدون كلاود</span><br>
+        <span class="t-y">السرعة:</span> <span class="t-w">~١٢٠ رمز/ثانية</span><br>
+        <span class="t-d">$ </span><span class="t-w">_</span><span class="t-cursor"></span>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- FEATURE 4: WEB DEV -->
+<section id="web-dev" class="feature-block flip bg-green reveal">
+  <div class="feat-text">
+    <div class="feat-tag-line ftl-purple">Website & App Development</div>
+    <h2 class="feat-title"><span class="en-only">Beautiful sites.<br><em>AI built in.</em></span><span class="ar-only">مواقع رائعة.<br><em>الذكاء الاصطناعي مدمج.</em></span></h2>
+    <p class="feat-desc"><span class="en-only">Fast, modern websites and mobile apps for Kuwait businesses — with AI integrated from day one. Arabic-first, mobile-optimized, designed to convert visitors into customers.</span><span class="ar-only">مواقع وتطبيقات جوال حديثة وسريعة — مع الذكاء الاصطناعي مدمج من أول يوم. أولوية للعربي، محسّن للجوال.</span></p>
+    <ul class="feat-bullets">
+      <li class="feat-bullet fb-purple">Websites, landing pages & e-commerce</li>
+      <li class="feat-bullet fb-purple">iOS & Android mobile apps</li>
+      <li class="feat-bullet fb-purple"><span class="en-only">AI chatbot embedded from day one</span><span class="ar-only">شات بوت الذكاء الاصطناعي مدمج من أول يوم</span></li>
+      <li class="feat-bullet fb-purple"><span class="en-only">Arabic RTL layout, Kuwait payment gateways</span><span class="ar-only">تخطيط RTL عربي، بوابات الدفع الكويتية</span></li>
+    </ul>
+    <a href="#final-cta" class="feat-link"><span class="en-only">Build your site →</span><span class="ar-only">ابنِ موقعك ←</span></a>
+  </div>
+  <div class="feat-visual">
+    <div class="en-block"><div class="web-mockup-feat">
+      <div class="wm-chrome">
+        <div class="wm-dots"><div class="wm-dot" style="background:#ff5f57"></div><div class="wm-dot" style="background:#ffbd2e"></div><div class="wm-dot" style="background:#28c840"></div></div>
+        <div class="wm-address">thaki.co</div>
+        <div class="wm-badge">● Live</div>
+      </div>
+      <div class="wm-split">
+        <div class="wm-code-side">
+          <div class="wm-file-tab">index.html</div>
+          <div class="wm-code">
+            <div class="wm-line"><span class="wm-lnum">1</span><span class="wm-tag">&lt;section</span> <span class="wm-attr">class</span>=<span class="wm-str">"hero"</span><span class="wm-tag">&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">2</span>  <span class="wm-tag">&lt;h1&gt;</span><span class="wm-txt">Your business,</span></div>
+            <div class="wm-line wm-line-hi"><span class="wm-lnum">3</span>    <span class="wm-tag">&lt;em&gt;</span><span class="wm-str">on autopilot.</span><span class="wm-tag">&lt;/em&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">4</span>  <span class="wm-tag">&lt;/h1&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">5</span>  <span class="wm-tag">&lt;ChatBot</span></div>
+            <div class="wm-line wm-line-hi"><span class="wm-lnum">6</span>    <span class="wm-attr">model</span>=<span class="wm-str">"thaki-v2"</span></div>
+            <div class="wm-line"><span class="wm-lnum">7</span>  <span class="wm-tag">/&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">8</span><span class="wm-tag">&lt;/section&gt;</span></div>
+            <div class="wm-cursor-line"><span class="wm-lnum">9</span><span class="wm-cursor-block"></span></div>
+          </div>
+        </div>
+        <div class="wm-preview-side">
+          <div class="wm-prev-label">Preview</div>
+          <div class="wm-prev-hero">
+            <div class="wm-prev-badge">● AI Active</div>
+            <div class="wm-prev-h">Your business,<br><span style="opacity:0.35;font-style:italic;">on autopilot.</span></div>
+            <div class="wm-prev-btn">Book Free Call →</div>
+          </div>
+          <div class="wm-prev-metrics">
+            <div class="wm-prev-m"><div class="wm-prev-mv" style="color:var(--green-bright);">99.9%</div><div class="wm-prev-ml">Uptime</div></div>
+            <div class="wm-prev-m"><div class="wm-prev-mv" style="color:var(--blue-bright);">0.8s</div><div class="wm-prev-ml">Load time</div></div>
+            <div class="wm-prev-m"><div class="wm-prev-mv" style="color:var(--purple);">100</div><div class="wm-prev-ml">Perf score</div></div>
+          </div>
+          <div class="wm-prev-tags">
+            <span class="wm-tag-pill" style="background:rgba(52,211,153,0.1);color:var(--green-bright);border-color:rgba(52,211,153,0.2);">Arabic RTL</span>
+            <span class="wm-tag-pill" style="background:rgba(96,165,250,0.1);color:var(--blue-bright);border-color:rgba(96,165,250,0.2);">AI Embedded</span>
+            <span class="wm-tag-pill" style="background:rgba(167,139,250,0.1);color:var(--purple);border-color:rgba(167,139,250,0.2);">Mobile-first</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="ar-block"><div class="web-mockup-feat">
+      <div class="wm-chrome">
+        <div class="wm-dots"><div class="wm-dot" style="background:#ff5f57"></div><div class="wm-dot" style="background:#ffbd2e"></div><div class="wm-dot" style="background:#28c840"></div></div>
+        <div class="wm-address">thaki.co</div>
+        <div class="wm-badge">● مباشر</div>
+      </div>
+      <div class="wm-split">
+        <div class="wm-code-side">
+          <div class="wm-file-tab">index.html</div>
+          <div class="wm-code" style="direction:ltr;">
+            <div class="wm-line"><span class="wm-lnum">1</span><span class="wm-tag">&lt;section</span> <span class="wm-attr">class</span>=<span class="wm-str">"hero"</span><span class="wm-tag">&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">2</span>  <span class="wm-tag">&lt;h1&gt;</span><span class="wm-txt">عملك،</span></div>
+            <div class="wm-line wm-line-hi"><span class="wm-lnum">3</span>    <span class="wm-tag">&lt;em&gt;</span><span class="wm-str">على طيار آلي.</span><span class="wm-tag">&lt;/em&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">4</span>  <span class="wm-tag">&lt;/h1&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">5</span>  <span class="wm-tag">&lt;ذكيBot</span></div>
+            <div class="wm-line wm-line-hi"><span class="wm-lnum">6</span>    <span class="wm-attr">نموذج</span>=<span class="wm-str">"thaki-v2"</span></div>
+            <div class="wm-line"><span class="wm-lnum">7</span>  <span class="wm-tag">/&gt;</span></div>
+            <div class="wm-line"><span class="wm-lnum">8</span><span class="wm-tag">&lt;/section&gt;</span></div>
+            <div class="wm-cursor-line"><span class="wm-lnum">9</span><span class="wm-cursor-block"></span></div>
+          </div>
+        </div>
+        <div class="wm-preview-side">
+          <div class="wm-prev-label" style="font-family:'Noto Kufi Arabic',sans-serif;">معاينة</div>
+          <div class="wm-prev-hero">
+            <div class="wm-prev-badge">● الذكاء الاصطناعي نشط</div>
+            <div class="wm-prev-h" style="font-family:'Noto Kufi Arabic',sans-serif;">عملك،<br><span style="opacity:0.35;font-style:italic;">على طيار آلي.</span></div>
+            <div class="wm-prev-btn" style="font-family:'Noto Kufi Arabic',sans-serif;">احجز مجاناً ←</div>
+          </div>
+          <div class="wm-prev-metrics">
+            <div class="wm-prev-m"><div class="wm-prev-mv" style="color:var(--green-bright);">٩٩.٩٪</div><div class="wm-prev-ml" style="font-family:'Noto Kufi Arabic',sans-serif;">وقت التشغيل</div></div>
+            <div class="wm-prev-m"><div class="wm-prev-mv" style="color:var(--blue-bright);">٠.٨ث</div><div class="wm-prev-ml" style="font-family:'Noto Kufi Arabic',sans-serif;">سرعة التحميل</div></div>
+            <div class="wm-prev-m"><div class="wm-prev-mv" style="color:var(--purple);">١٠٠</div><div class="wm-prev-ml" style="font-family:'Noto Kufi Arabic',sans-serif;">الأداء</div></div>
+          </div>
+          <div class="wm-prev-tags">
+            <span class="wm-tag-pill" style="background:rgba(52,211,153,0.1);color:var(--green-bright);border-color:rgba(52,211,153,0.2);font-family:'Noto Kufi Arabic',sans-serif;">RTL عربي</span>
+            <span class="wm-tag-pill" style="background:rgba(96,165,250,0.1);color:var(--blue-bright);border-color:rgba(96,165,250,0.2);font-family:'Noto Kufi Arabic',sans-serif;">AI مدمج</span>
+            <span class="wm-tag-pill" style="background:rgba(167,139,250,0.1);color:var(--purple);border-color:rgba(167,139,250,0.2);font-family:'Noto Kufi Arabic',sans-serif;">موبايل أولاً</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- FEATURE 5: SOCIAL & ADS -->
+<section id="social" class="feature-block bg-blue reveal">
+  <div class="feat-text">
+    <div class="feat-tag-line ftl-green">Social Media & Ads</div>
+    <h2 class="feat-title"><span class="en-only">AI-managed ads.<br><em>Maximum ROI.</em></span><span class="ar-only">إعلانات يديرها الذكاء الاصطناعي.<br><em>أقصى عائد ممكن.</em></span></h2>
+    <p class="feat-desc"><span class="en-only">Full social media management and AI-powered ad campaigns — we create, run, optimize and report on everything. Your AI sends you a full performance report every week.</span><span class="ar-only">إدارة كاملة لسوشيال ميديا وحملات إعلانية — نصمم ونشغّل ونحسّن. الذكاء الاصطناعي يرسل لك تقرير أداء كامل كل أسبوع.</span></p>
+    <ul class="feat-bullets">
+      <li class="feat-bullet fb-green"><span class="en-only">Arabic content creation daily — auto-scheduled</span><span class="ar-only">محتوى عربي يومي — يُجدوَل تلقائياً</span></li>
+      <li class="feat-bullet fb-green"><span class="en-only">Instagram, Snapchat &amp; Google Ads managed</span><span class="ar-only">إدارة إنستغرام وسناب شات وإعلانات جوجل</span></li>
+      <li class="feat-bullet fb-green"><span class="en-only">AI reports every Monday at 7am</span><span class="ar-only">تقارير الذكاء الاصطناعي كل اثنين الساعة ٧ صباحاً</span></li>
+      <li class="feat-bullet fb-green"><span class="en-only">Average 4× return on ad spend</span><span class="ar-only">متوسط ٤ أضعاف عائد على الإنفاق الإعلاني</span></li>
+    </ul>
+    <a href="#final-cta" class="feat-link"><span class="en-only">Manage my ads →</span><span class="ar-only">أدِر إعلاناتي ←</span></a>
+  </div>
+  <div class="feat-visual">
+    <div class="en-block"><div style="background:#07101f;border:1px solid rgba(238,242,255,0.10);border-radius:14px;overflow:hidden;">
+      <!-- Topbar -->
+      <div class="ads-topbar">
+        <div class="ads-tb-left">
+          <div class="ads-logo">T</div>
+          <div class="ads-tb-title">Blended Summary</div>
+          <div class="ads-plat-icons">
+            <div class="ads-plat-i" style="background:#1877f2;color:white;">f</div>
+            <div class="ads-plat-i" style="background:#4285f4;color:white;">G</div>
+            <div class="ads-plat-i" style="background:#e4405f;color:white;">◉</div>
+            <div class="ads-plat-i" style="background:#010101;color:white;border:1px solid rgba(255,255,255,0.1);">TT</div>
+          </div>
+        </div>
+        <div class="ads-tb-right">
+          <div class="ads-period">📅 Last 7 days</div>
+          <div class="ads-share">Share</div>
+        </div>
+      </div>
+      <!-- Row 1 KPIs -->
+      <div class="ads-kpi-grid">
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-icons"><div class="ads-kpi-icon" style="background:#1877f2;color:white;">f</div><div class="ads-kpi-icon" style="background:#4285f4;color:white;">G</div></div><div class="ads-kpi-lbl">Total Ad Spend</div></div><div class="ads-kpi-val">4,280 <em>KD</em></div><div class="ads-kpi-chg up">↑ 33%</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-icons"><div class="ads-kpi-icon" style="background:#1877f2;color:white;">f</div></div><div class="ads-kpi-lbl">Revenue</div></div><div class="ads-kpi-val">18,400 <em>KD</em></div><div class="ads-kpi-chg up">↑ 15%</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-icons"><div class="ads-kpi-icon" style="background:#e4405f;color:white;">◉</div></div><div class="ads-kpi-lbl">ROAS</div></div><div class="ads-kpi-val">4.2<em>×</em></div><div class="ads-kpi-chg up">↑ 27%</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl">MER</div></div><div class="ads-kpi-val">392<em>%</em></div><div class="ads-kpi-chg pos">↑ 66%</div></div>
+      </div>
+      <!-- Row 2 KPIs -->
+      <div class="ads-kpi-grid2">
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl">Net Ad Profit</div></div><div class="ads-kpi-val">14,120 <em>KD</em></div><div class="ads-kpi-chg up">↑ 189%</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl">Leads</div></div><div class="ads-kpi-val">840</div><div class="ads-kpi-chg up">↑ 44%</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl">Conv. Rate</div></div><div class="ads-kpi-val">4.16<em>%</em></div><div class="ads-kpi-chg up">↑ 72%</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl">AI Report</div></div><div class="ads-kpi-val" style="font-size:14px;color:var(--purple);margin-top:2px;">Mon 7am</div><div class="ads-kpi-chg pos">🤖 Auto-sent</div></div>
+      </div>
+      <!-- Charts row -->
+      <div class="ads-charts-row">
+        <div class="ads-chart-cell">
+          <div class="ads-chart-title"><span style="background:var(--blue);"></span>Revenue · KD</div>
+          <svg class="ads-line-svg" viewBox="0 0 220 55" preserveAspectRatio="none">
+            <defs><linearGradient id="lg1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,50 C20,46 40,40 60,36 C80,32 90,44 110,38 C130,32 150,20 170,16 C190,12 210,6 220,3" fill="none" stroke="#3b82f6" stroke-width="2"/>
+            <path d="M0,50 C20,46 40,40 60,36 C80,32 90,44 110,38 C130,32 150,20 170,16 C190,12 210,6 220,3 L220,55 L0,55Z" fill="url(#lg1b)"/>
+            <circle cx="220" cy="3" r="3" fill="#60a5fa"/>
+          </svg>
+        </div>
+        <div class="ads-chart-cell">
+          <div class="ads-chart-title"><span style="background:var(--purple);"></span>Purchases</div>
+          <div class="ads-bars-mini">
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:32px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">Sun</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:20px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">Mon</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:36px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">Tue</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:48px;background:rgba(167,139,250,0.8);"></div><div class="ads-bar-mi-lbl">Wed</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:40px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">Thu</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:52px;background:rgba(167,139,250,0.9);"></div><div class="ads-bar-mi-lbl">Fri</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:55px;background:rgba(167,139,250,1);"></div><div class="ads-bar-mi-lbl">Sat</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom mini cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(238,242,255,0.05);">
+        <div style="padding:12px 14px;background:#07101f;"><div style="font-size:8px;color:rgba(238,242,255,0.35);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;">Top Platform</div><div style="font-size:15px;font-weight:500;color:var(--parchment);">Instagram</div><span class="ai-tag">🤖 Optimizing</span></div>
+        <div style="padding:12px 14px;background:#07101f;"><div style="font-size:8px;color:rgba(238,242,255,0.35);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;">Best Ad</div><div style="font-size:15px;font-weight:500;color:var(--parchment);">Arabic Reel</div><span class="ai-tag">🤖 Scaling</span></div>
+        <div style="padding:12px 14px;background:#07101f;"><div style="font-size:8px;color:rgba(238,242,255,0.35);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;">Next Report</div><div style="font-size:15px;font-weight:500;color:var(--parchment);">Mon 7am</div><span class="ai-tag">📊 Auto-sent</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS --></div>
+    <div class="ar-block">
+    <div style="background:#07101f;border:1px solid rgba(238,242,255,0.10);border-radius:14px;overflow:hidden;">
+      <div class="ads-topbar">
+        <div class="ads-tb-left">
+          <div class="ads-logo">ذ</div>
+          <div class="ads-tb-title" style="font-family:'Noto Kufi Arabic',sans-serif;">ملخص مدمج</div>
+          <div class="ads-plat-icons">
+            <div class="ads-plat-i" style="background:#1877f2;color:white;">f</div>
+            <div class="ads-plat-i" style="background:#4285f4;color:white;">G</div>
+            <div class="ads-plat-i" style="background:#e4405f;color:white;">◉</div>
+            <div class="ads-plat-i" style="background:#010101;color:white;border:1px solid rgba(255,255,255,0.1);">TT</div>
+          </div>
+        </div>
+        <div class="ads-tb-right">
+          <div class="ads-period" style="font-family:'Noto Kufi Arabic',sans-serif;">📅 آخر ٧ أيام</div>
+          <div class="ads-share" style="font-family:'Noto Kufi Arabic',sans-serif;">مشاركة</div>
+        </div>
+      </div>
+      <div class="ads-kpi-grid">
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-icons"><div class="ads-kpi-icon" style="background:#1877f2;color:white;">f</div><div class="ads-kpi-icon" style="background:#4285f4;color:white;">G</div></div><div class="ads-kpi-lbl" style="font-family:'Noto Kufi Arabic',sans-serif;">إجمالي الإنفاق</div></div><div class="ads-kpi-val">٤٬٢٨٠ <em>KD</em></div><div class="ads-kpi-chg up">↑ ٣٣٪</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-icons"><div class="ads-kpi-icon" style="background:#1877f2;color:white;">f</div></div><div class="ads-kpi-lbl" style="font-family:'Noto Kufi Arabic',sans-serif;">الإيرادات</div></div><div class="ads-kpi-val">١٨٬٤٠٠ <em>KD</em></div><div class="ads-kpi-chg up">↑ ١٥٪</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-icons"><div class="ads-kpi-icon" style="background:#e4405f;color:white;">◉</div></div><div class="ads-kpi-lbl">ROAS</div></div><div class="ads-kpi-val">٤.٢<em>×</em></div><div class="ads-kpi-chg up">↑ ٢٧٪</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl">MER</div></div><div class="ads-kpi-val">٣٩٢<em>٪</em></div><div class="ads-kpi-chg pos">↑ ٦٦٪</div></div>
+      </div>
+      <div class="ads-kpi-grid2">
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl" style="font-family:'Noto Kufi Arabic',sans-serif;">صافي الربح</div></div><div class="ads-kpi-val">١٤٬١٢٠ <em>KD</em></div><div class="ads-kpi-chg up">↑ ١٨٩٪</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl" style="font-family:'Noto Kufi Arabic',sans-serif;">العملاء المحتملون</div></div><div class="ads-kpi-val">٨٤٠</div><div class="ads-kpi-chg up">↑ ٤٤٪</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl" style="font-family:'Noto Kufi Arabic',sans-serif;">معدل التحويل</div></div><div class="ads-kpi-val">٤.١٦<em>٪</em></div><div class="ads-kpi-chg up">↑ ٧٢٪</div></div>
+        <div class="ads-kpi-cell"><div class="ads-kpi-head"><div class="ads-kpi-lbl" style="font-family:'Noto Kufi Arabic',sans-serif;">تقرير الذكاء</div></div><div class="ads-kpi-val" style="font-size:14px;color:var(--purple);margin-top:2px;font-family:'Noto Kufi Arabic',sans-serif;">الاثنين ٧ص</div><div class="ads-kpi-chg pos">🤖 أُرسل تلقائياً</div></div>
+      </div>
+      <div class="ads-charts-row">
+        <div class="ads-chart-cell">
+          <div class="ads-chart-title"><span style="background:var(--blue);"></span><span style="font-family:'Noto Kufi Arabic',sans-serif;">الإيرادات · KD</span></div>
+          <svg class="ads-line-svg" viewBox="0 0 220 55" preserveAspectRatio="none">
+            <defs><linearGradient id="lg1c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,50 C20,46 40,40 60,36 C80,32 90,44 110,38 C130,32 150,20 170,16 C190,12 210,6 220,3" fill="none" stroke="#3b82f6" stroke-width="2"/>
+            <path d="M0,50 C20,46 40,40 60,36 C80,32 90,44 110,38 C130,32 150,20 170,16 C190,12 210,6 220,3 L220,55 L0,55Z" fill="url(#lg1c)"/>
+            <circle cx="220" cy="3" r="3" fill="#60a5fa"/>
+          </svg>
+        </div>
+        <div class="ads-chart-cell">
+          <div class="ads-chart-title"><span style="background:var(--purple);"></span><span style="font-family:'Noto Kufi Arabic',sans-serif;">المشتريات</span></div>
+          <div class="ads-bars-mini">
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:32px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">أح</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:20px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">إث</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:36px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">ثل</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:48px;background:rgba(167,139,250,0.8);"></div><div class="ads-bar-mi-lbl">أر</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:40px;background:rgba(167,139,250,0.55);"></div><div class="ads-bar-mi-lbl">خم</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:52px;background:rgba(167,139,250,0.9);"></div><div class="ads-bar-mi-lbl">جم</div></div>
+            <div class="ads-bar-mi"><div class="ads-bar-mi-fill" style="height:55px;background:rgba(167,139,250,1);"></div><div class="ads-bar-mi-lbl">سب</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(238,242,255,0.05);">
+        <div style="padding:12px 14px;background:#07101f;"><div style="font-size:8px;color:rgba(238,242,255,0.35);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;font-family:'Noto Kufi Arabic',sans-serif;">أفضل منصة</div><div style="font-size:15px;font-weight:500;color:var(--parchment);font-family:'Noto Kufi Arabic',sans-serif;">إنستغرام</div><span class="ai-tag" style="font-family:'Noto Kufi Arabic',sans-serif;">🤖 يُحسَّن</span></div>
+        <div style="padding:12px 14px;background:#07101f;"><div style="font-size:8px;color:rgba(238,242,255,0.35);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;font-family:'Noto Kufi Arabic',sans-serif;">أفضل إعلان</div><div style="font-size:15px;font-weight:500;color:var(--parchment);font-family:'Noto Kufi Arabic',sans-serif;">ريل عربي</div><span class="ai-tag" style="font-family:'Noto Kufi Arabic',sans-serif;">🤖 يُوسَّع</span></div>
+        <div style="padding:12px 14px;background:#07101f;"><div style="font-size:8px;color:rgba(238,242,255,0.35);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;font-family:'Noto Kufi Arabic',sans-serif;">التقرير القادم</div><div style="font-size:15px;font-weight:500;color:var(--parchment);font-family:'Noto Kufi Arabic',sans-serif;">الاثنين ٧ص</div><span class="ai-tag" style="font-family:'Noto Kufi Arabic',sans-serif;">📊 تلقائي</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-eyebrow reveal"><span class="en-only">Results</span><span class="ar-only">النتائج</span></div>
+  <h2 class="stats-headline reveal"><span class="en-only">Numbers that<br><em>speak for themselves</em></span><span class="ar-only">أرقام<br><em>تتكلم عن نفسها</em></span></h2>
+  <div class="stats-numbers">
+    <div class="stat-box reveal"><div class="stat-num">24<em>/7</em></div><div class="stat-label"><span class="en-only">AI works while<br>you sleep</span><span class="ar-only">الذكاء الاصطناعي يعمل<br>وأنت نايم</span></div></div>
+    <div class="stat-box reveal"><div class="stat-num"><span class="counter" data-t="90">0</span><em>%</em></div><div class="stat-label"><span class="en-only">Repetitive tasks<br>automated</span><span class="ar-only">مهام متكررة<br>تعمل تلقائياً</span></div></div>
+    <div class="stat-box reveal"><div class="stat-num">7</div><div class="stat-label"><span class="en-only">Days to go<br>fully live</span><span class="ar-only">أيام حتى<br>تشتغل بالكامل</span></div></div>
+    <div class="stat-box reveal"><div class="stat-num"><span class="counter" data-t="4">0</span><em>×</em></div><div class="stat-label"><span class="en-only">Average return<br>on ad spend</span><span class="ar-only">متوسط العائد<br>على الإعلانات</span></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="feat-tag-line ftl-blue reveal"><span class="en-only">FAQ</span><span class="ar-only">الأسئلة الشائعة</span></div>
+  <h2 class="feat-title reveal" style="margin-bottom:64px;"><span class="en-only">Questions<br><em>answered.</em></span><span class="ar-only">أسئلة<br><em>مجابة.</em></span></h2>
+  <div class="faq-inner">
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How long does setup take?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Most systems go live within 7 days. Complex full-suite implementations take up to 14 days. We always provide a clear timeline before starting.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do you support Arabic?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Yes — everything we build is fully bilingual in Arabic and English, responding in Kuwaiti Gulf dialect by default.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What is Local AI Installation?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>We install private AI models directly on your business servers. Your data never goes to the cloud — the AI runs entirely inside your own network.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do I need technical knowledge?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Zero. We handle all the technical setup end to end. You just tell us what your business needs and we build it.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What industries do you serve?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Restaurants, clinics, salons, real estate, retail, law firms, gyms — any Kuwait business that wants to automate and grow with AI.</p></div></div>
+    </div>
+    <div class="faq-cta reveal">
+      <h3>Still have<br><em style="font-style:italic;color:rgba(238,242,255,0.28)">questions?</em></h3>
+      <p><span class="en-only">Book a free 30-minute call and we'll walk through everything — no commitment, no pressure.</span><span class="ar-only">احجز مكالمة مجانية ٣٠ دقيقة — بدون التزام، بدون ضغط.</span></p>
+      <a href="https://wa.me/96500000000" class="btn-blue" style="align-self:flex-start;"><span class="en-only">WhatsApp us →</span><span class="ar-only">واتسبنا ←</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="reveal"><div class="feat-tag-line ftl-blue" style="justify-content:center;"><span class="en-only">Get Started</span><span class="ar-only">ابدأ الآن</span></div></div>
+  <h2 class="cta-title reveal"><span class="en-only">Let's build<br>your AI <em>future</em><br>together.</span><span class="ar-only">نبني<br><em>مستقبلك</em><br>بالذكاء الاصطناعي.</span></h2>
+  <p class="cta-p reveal"><span class="en-only">Free 30-minute consultation. We'll show you exactly what's possible for your Kuwait business — no commitment needed.</span><span class="ar-only">استشارة مجانية ٣٠ دقيقة. نريك بالضبط ما الممكن لعملك — بدون أي التزام.</span></p>
+  <div class="cta-actions reveal">
+    <a href="https://wa.me/96500000000" class="btn-blue"><span class="en-only">WhatsApp Now →</span><span class="ar-only">واتساب الآن ←</span></a>
+    <a href="mailto:hello@thaki.ai" class="btn-ghost"><span class="en-only">Send Email</span><span class="ar-only">أرسل إيميل</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-brand-name"><em>Thaki</em><span>AI</span></div>
+    <p class="f-tagline"><span class="en-only">Kuwait's AI agency. Chatbots, automation, local AI, web development, and social media — all in one place.</span><span class="ar-only">وكالة الذكاء الاصطناعي في الكويت. شات بوت، أتمتة، AI محلي، تطوير مواقع وسوشيال ميديا.</span></p>
+    <p class="f-ar">ثاقي للذكاء الاصطناعي · الكويت</p>
+  </div>
+  <div class="f-col"><h4><span class="en-only">Services</span><span class="ar-only">الخدمات</span></h4><div class="f-links"><a href="#chatbot">AI Chatbot</a><a href="#automation"><span class="en-only">AI Automation</span><span class="ar-only">أتمتة AI</span></a><a href="#local-ai"><span class="en-only">Local AI Install</span><span class="ar-only">تركيب AI محلي</span></a><a href="#web-dev"><span class="en-only">Web & App Dev</span><span class="ar-only">تطوير مواقع</span></a><a href="#social">Social & Ads</a></div></div>
+  <div class="f-col"><h4><span class="en-only">Company</span><span class="ar-only">الشركة</span></h4><div class="f-links"><a href="#">About</a><a href="#">Case Studies</a><a href="#">Blog</a><a href="#"><span class="en-only">Contact</span><span class="ar-only">تواصل معنا</span></a></div></div>
+  <div class="f-col"><h4><span class="en-only">Connect</span><span class="ar-only">تواصل</span></h4><div class="f-links"><a href="#"><span class="en-only">WhatsApp</span><span class="ar-only">واتساب</span></a><a href="#"><span class="en-only">Instagram</span><span class="ar-only">إنستغرام</span></a><a href="#"><span class="en-only">LinkedIn</span><span class="ar-only">لينكدإن</span></a></div></div>
+  <div class="f-bottom"><span class="f-copy"><span class="en-only">© 2026 ذكي AI · Kuwait</span><span class="ar-only">© 2026 ذكي AI · الكويت</span></span><span class="f-copy">hello@thaki.ai</span></div>
+</footer>
+
+<script>
+// CURSOR + GLOW
+const cur=document.getElementById('cur'),trail=document.getElementById('trail'),glow=document.getElementById('cursorGlow');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  if(glow){glow.style.left=mx+'px';glow.style.top=my+'px';}
+});
+(function a(){tx+=(mx-tx)*0.13;ty+=(my-ty)*0.13;trail.style.left=tx+'px';trail.style.top=ty+'px';requestAnimationFrame(a);})();
+
+// SCROLL PROGRESS + NAV
+const prog=document.getElementById('scrollProg');
+window.addEventListener('scroll',()=>{
+  const pct=(scrollY/(document.body.scrollHeight-innerHeight))*100;
+  if(prog)prog.style.width=Math.min(pct,100)+'%';
+  document.getElementById('nav').classList.toggle('sc',scrollY>40);
+},{passive:true});
+
+// PARALLAX on hero elements
+window.addEventListener('scroll',()=>{
+  const s=scrollY;
+  const title=document.querySelector('.hero-title');
+  const badge=document.querySelector('.hero-badge');
+  const sub=document.querySelector('.hero-sub');
+  if(s<window.innerHeight){
+    if(title)title.style.transform=`translateY(${s*0.16}px)`;
+    if(badge)badge.style.transform=`translateY(${s*0.07}px)`;
+    if(sub)sub.style.transform=`translateY(${s*0.10}px)`;
+  }
+},{passive:true});
+
+// PARTICLES
+const pEl=document.getElementById('particles');
+for(let i=0;i<34;i++){
+  const p=document.createElement('div');p.className='particle';
+  const isBlue=Math.random()>0.38;
+  p.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*18}%;background:${isBlue?'rgba(96,165,250,0.65)':'rgba(52,211,153,0.55)'};animation-duration:${8+Math.random()*16}s;animation-delay:${Math.random()*12}s;width:${1+Math.random()*2.5}px;height:${1+Math.random()*2.5}px;`;
+  pEl.appendChild(p);
+}
+
+// UNIFIED SCROLL REVEAL
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'),i*60);
+      revObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.05,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal,.feat-text,.feat-visual,.stat-box,.faq-item,.f-col').forEach(el=>revObs.observe(el));
+
+// Footer first col
+const fb=document.querySelector('footer>div:first-child');
+if(fb){fb.style.opacity='0';fb.style.transform='translateY(22px)';revObs.observe(fb);}
+
+// SVC ITEMS stagger
+const svcObs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      document.querySelectorAll('.svc-item').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*90));
+      svcObs.disconnect();
+    }
+  });
+},{threshold:0.08});
+const svcWrap=document.querySelector('.svc-list-wrap');
+if(svcWrap)svcObs.observe(svcWrap);
+
+// CHAT PLATFORM SWITCHER
+function switchTab(platform,el){
+  document.querySelectorAll('.chat-plat-tab').forEach(t=>t.classList.remove('act'));
+  el.classList.add('act');
+  document.querySelectorAll('.chat-platform').forEach(p=>p.classList.remove('show'));
+  document.getElementById('cp-'+platform).classList.add('show');
+}
+
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement,was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+
+// COUNTERS with glow pop
+const cobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,t=parseInt(el.dataset.t);let s=0;
+      const step=ts=>{
+        if(!s)s=ts;
+        const p=Math.min((ts-s)/1800,1);
+        el.textContent=Math.floor(p*t);
+        if(p<1)requestAnimationFrame(step);
+        else{el.textContent=t;el.classList.add('done');}
+      };
+      requestAnimationFrame(step);cobs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.counter').forEach(el=>cobs.observe(el));
+
+// MAGNETIC BUTTONS
+document.querySelectorAll('.btn-blue,.btn-ghost,.nav-cta').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2;
+    const y=e.clientY-r.top-r.height/2;
+    btn.style.transform=`translate(${x*0.14}px,${y*0.14}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{
+    btn.style.transform='';
+    btn.style.transition='transform 0.4s cubic-bezier(0.16,1,0.3,1)';
+  });
+  btn.addEventListener('mouseenter',()=>{btn.style.transition='transform 0.1s ease';});
+});
+
+// 3D TILT on cards
+document.querySelectorAll('.glass-card,.web-mockup-feat,[class*="ads-dashboard"]').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*6}deg) scale(1.018)`;
+    card.style.transition='transform 0.08s ease';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
+    card.style.transition='transform 0.55s cubic-bezier(0.16,1,0.3,1)';
+  });
+});
+
+// LANGUAGE TOGGLE
+function setLang(lang) {
+  const html = document.documentElement;
+  const btnEn = document.getElementById('btn-en');
+  const btnAr = document.getElementById('btn-ar');
+  if(lang === 'ar') {
+    html.setAttribute('dir','rtl');
+    html.setAttribute('lang','ar');
+    btnAr.classList.add('active');
+    btnEn.classList.remove('active');
+    // Re-trigger animations for newly visible AR elements
+    setTimeout(()=>{
+      document.querySelectorAll('.ar-block .feat-text, .ar-block .feat-visual').forEach(el=>{
+        el.classList.remove('in');
+        setTimeout(()=>el.classList.add('in'),50);
+      });
+    },50);
+  } else {
+    html.setAttribute('dir','ltr');
+    html.setAttribute('lang','en');
+    btnEn.classList.add('active');
+    btnAr.classList.remove('active');
+  }
+  // Re-run parallax reset
+  document.querySelectorAll('.hero-title,.hero-badge,.hero-sub').forEach(el=>el.style.transform='');
+}
+
+</script>
+</body>
+</html>
